@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<title>윈터홀드 아카데미</title>
+<meta name="description" content="2033년, 현대 사회 한가운데의 마법 아카데미. 등장인물 · 학부 · 설정집.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap">
+<style>
+/* ══════════════════════════════════════════════════════════════
+   DESIGN SYSTEM
+   · 레이아웃 문법: 좌측 아이콘 레일 · 초대형 세리프 제목 · ↘ 태그 바 · 세로 탭 스트립 · 큰 이미지 패널
+   · 다크 바탕 + 남색(--navy)이 유일한 브랜드 강조색. 학부·그룹·게이트·등급 색은 정체성을 뜻할 때만
+   · 서체: 제목·이름·키워드 = Noto Serif KR / 라틴 = Playfair Display / 본문·라벨 = Pretendard
+   · 가로 폭 제한 없음. 좌우 여백 --pad 하나로 통일
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0b0d12;
+  --bg-2:#07080c;
+  --panel:#151820;
+  --panel-2:#1d212b;
+  --panel-3:#272c38;
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.18);
+
+  --ink:#f3f5fa;
+  --ink-2:rgba(243,245,250,.76);
+  --ink-3:rgba(243,245,250,.54);
+  --ink-4:rgba(243,245,250,.36);
+
+  --navy:#2c3cc4;          /* 브랜드 면 (흰 글씨를 얹는다) */
+  --navy-2:#4b5cf0;        /* 활성선·포커스 */
+  --navy-ink:#9aa6ff;      /* 다크 위 강조 글씨 */
+  --warn:#ffb547;
+  --danger:#ff5d73;
+
+  --rail:76px;
+  --pad:clamp(20px,5vw,96px);
+  --ease:cubic-bezier(.4,0,.2,1);
+
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --serif:"Noto Serif KR","Playfair Display","Nanum Myeongjo",serif;
+  --display:"Playfair Display","Noto Serif KR",serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;padding-left:var(--rail);background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.8;
+  letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:lining-nums}
+h1,h2,h3,h4,h5,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3,h4,h5,p,li,span,b,a,button{word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:inherit}
+::selection{background:var(--navy);color:#fff}
+:focus-visible{outline:2px solid var(--navy-2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
+
+/* ══════════════════════════════════════════════════════════════
+   RAIL (좌측 아이콘 레일)
+   ══════════════════════════════════════════════════════════════ */
+.rail{position:fixed;left:0;top:0;bottom:0;z-index:80;width:var(--rail);display:flex;flex-direction:column;
+  background:var(--bg-2);border-right:1px solid var(--line)}
+.rail-logo{display:grid;place-items:center;height:86px;border-bottom:1px solid var(--line)}
+.rail-logo svg{width:44px;height:44px}
+.rail-nav{display:flex;flex-direction:column;margin-top:14px}
+.rail-nav a{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:15px 4px 13px;
+  color:var(--ink-3);font-size:12px;font-weight:700;line-height:1.2;text-align:center;transition:color .16s var(--ease),background .16s var(--ease)}
+.rail-nav a svg{width:24px;height:24px;flex:0 0 auto}
+.rail-nav a:hover{color:var(--ink);background:var(--panel)}
+.rail-nav a.is-active{color:#fff;background:var(--navy)}
+.rail-foot{margin-top:auto;display:flex;justify-content:center;padding:18px 0 24px}
+.rail-foot span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.32em;color:var(--ink-4)}
+
+/* ══════════════════════════════════════════════════════════════
+   HERO — 제목만 크게, 뒤에 본관 배경
+   ══════════════════════════════════════════════════════════════ */
+.hero{position:relative;height:clamp(520px,calc((100vw - var(--rail)) * 512 / 1216),100vh);overflow:hidden;background:#090b12}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-ph{position:absolute;inset:0;overflow:hidden;
+  background:
+    radial-gradient(70% 90% at 78% 30%,rgba(75,92,240,.42),transparent 62%),
+    radial-gradient(60% 70% at 10% 100%,rgba(44,60,196,.35),transparent 60%),
+    linear-gradient(180deg,#121838,#0b0d12)}
+.hero-ph::before{content:'';position:absolute;inset:0;opacity:.5;
+  background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/64px 64px}
+.hero-ph svg{position:absolute;right:4%;top:38%;width:min(32vw,500px);height:auto;transform:translateY(-50%);opacity:.14}
+.hero-ph em{position:absolute;right:var(--pad);top:28px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.4)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,13,18,.25) 0%,rgba(11,13,18,0) 35%,rgba(11,13,18,.7) 78%,var(--bg) 100%),
+             linear-gradient(90deg,rgba(11,13,18,.6),rgba(11,13,18,0) 62%)}
+.hero-in{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,6vw,104px)}
+.hero-kick{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:clamp(12px,1.6vw,26px)}
+.hero-kick b{background:var(--navy);color:#fff;font-family:var(--display);font-weight:700;font-size:clamp(12px,.95vw,15px);letter-spacing:.22em;padding:6px 14px;line-height:1.4}
+.hero-kick span{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(14px,1.15vw,19px);color:var(--ink-2);letter-spacing:.04em}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(52px,9vw,184px);line-height:1.02;letter-spacing:-.045em;text-shadow:0 8px 48px rgba(0,0,0,.45)}
+.hero-en{margin-top:clamp(12px,1.4vw,26px);font-family:var(--display);font-weight:700;font-size:clamp(14px,2.1vw,40px);letter-spacing:.34em;color:var(--ink-2);line-height:1.2}
+.hero-en i{font-style:normal;color:var(--navy-ink);letter-spacing:0;margin-right:.5em}
+.hero-cue{position:absolute;z-index:2;right:var(--pad);bottom:clamp(40px,6vw,104px);display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--ink-3)}
+.hero-cue span{writing-mode:vertical-rl}
+.hero-cue i{width:1px;height:56px;background:linear-gradient(var(--ink-3),transparent)}
+
+/* ══════════════════════════════════════════════════════════════
+   CHAPTER 머리 (▼ 키커 · ↘ 태그 바 · 세리프 제목 · 장식)
+   ══════════════════════════════════════════════════════════════ */
+.chapter{position:relative;padding:clamp(88px,10vw,176px) var(--pad) 0}
+.ch-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(36px,4.4vw,72px)}
+.ch-kick{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.26em;color:var(--ink-4);margin-bottom:10px}
+.ch-tag{display:flex;align-items:center;gap:12px;font-family:var(--display);font-weight:600;font-size:clamp(17px,1.5vw,25px);letter-spacing:.06em;line-height:1.2}
+.ch-tag .bar{display:inline-flex;align-items:center;justify-content:flex-end;width:clamp(64px,5.4vw,96px);height:clamp(22px,1.9vw,32px);
+  padding-right:6px;background:var(--panel-3);color:var(--ink)}
+.ch-tag .bar svg{width:16px;height:16px}
+.ch-head h2{margin-top:8px;font-family:var(--serif);font-weight:900;font-size:clamp(40px,5vw,88px);line-height:1.1;letter-spacing:-.045em}
+.ch-deco{display:flex;align-items:center;gap:14px;margin-top:20px}
+.ch-deco .plus{display:grid;place-items:center;width:15px;height:15px;border:1px solid var(--ink-4);font-size:11px;line-height:1;color:var(--ink-3)}
+.ch-deco small{font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.18em;color:var(--ink-4)}
+.ch-deco .px{display:grid;grid-template-columns:repeat(6,5px);gap:2px}
+.ch-deco .px i{width:5px;height:5px;background:var(--ink-4)}
+.ch-deco .cbar{display:flex;flex-direction:column;width:4px;height:44px}
+.ch-deco .cbar i{flex:1}
+.ch-num{flex:0 0 auto;font-family:var(--display);font-weight:900;font-size:clamp(88px,12vw,224px);line-height:.78;color:transparent;
+  -webkit-text-stroke:1.5px rgba(255,255,255,.13);user-select:none}
+
+/* ══════════════════════════════════════════════════════════════
+   CHAPTER 02 · 등장인물
+   ══════════════════════════════════════════════════════════════ */
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,20px)}
+.gh{grid-column:1/-1;display:flex;align-items:baseline;gap:16px;margin-top:clamp(28px,3vw,52px);padding-bottom:12px;border-bottom:1px solid var(--line)}
+.gsep{grid-column:1/-1;height:0;margin-top:clamp(28px,3vw,52px);border-top:1px solid var(--line)}   /* 세로 탭으로 시작하는 그룹을 앞 그룹과 떼어 놓는 구분선 */
+.gh:first-child{margin-top:0}
+.gh span{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.22em;color:var(--k,var(--navy-ink))}
+.gh b{font-family:var(--serif);font-weight:900;font-size:clamp(24px,2vw,36px);letter-spacing:-.03em;line-height:1.2}
+.gh em{margin-left:auto;font-style:normal;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink-4)}
+.vtab{--k:var(--navy);position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);aspect-ratio:1216/832;overflow:hidden;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--k) 16%,var(--panel)),var(--panel) 70%);border:1px solid var(--line)}
+.vtab .strip{display:flex;align-items:center;justify-content:center;padding:14px clamp(8px,.7vw,12px);background:var(--k);color:var(--on,#0b0d12)}
+.vtab .strip span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-weight:900;font-size:clamp(13px,1.25vw,22px);letter-spacing:.14em;white-space:nowrap}
+.vtab .lb{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,1.4vw,24px);min-width:0}
+.vtab .lb small{font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.2em;color:var(--ink-4)}
+.vtab .lb b{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.2vw,60px);line-height:1.05;letter-spacing:-.04em;color:var(--ink)}
+.vtab .lb em{font-style:normal;font-size:clamp(13px,.95vw,15px);font-weight:600;color:var(--ink-3)}
+.vtab .lb em i{font-style:normal;color:var(--kt,var(--k))}
+.card{--k:var(--navy-2);position:relative;display:block;width:100%;aspect-ratio:1216/832;overflow:hidden;background:var(--panel);border:1px solid var(--line);
+  transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease)}
+.card > img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.card:hover,.card:focus-visible{border-color:var(--k);transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.9)}
+.card:hover > img{transform:scale(1.04)}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;z-index:3;background:var(--k)}
+.cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:clamp(30px,3vw,56px) clamp(14px,1.3vw,22px) clamp(12px,1.1vw,18px);
+  background:linear-gradient(180deg,transparent,rgba(5,6,10,.72) 45%,rgba(5,6,10,.92))}
+.cap .rl{display:block;font-size:clamp(12px,.85vw,14px);font-weight:700;color:var(--kt,var(--k));letter-spacing:.01em;line-height:1.4}
+.cap .nm{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(20px,1.65vw,32px);line-height:1.2;letter-spacing:-.035em;color:#fff;margin-top:2px}
+.cap .mg{display:block;font-size:clamp(12.5px,.9vw,15px);color:var(--ink-2);margin-top:3px;line-height:1.4}
+.new{display:inline-block;margin-left:8px;padding:0 6px;background:var(--navy);color:#fff;font-family:var(--display);font-size:10px;font-weight:700;letter-spacing:.12em;line-height:1.7;vertical-align:4px}
+
+/* 플레이스홀더 (이미지 미업로드) */
+.ph{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(70% 80% at 55% 30%,color-mix(in srgb,var(--k) 26%,transparent),transparent 70%),linear-gradient(180deg,#161a26,#0d0f16)}
+.ph-sil{position:absolute;left:52%;bottom:0;width:46%;transform:translateX(-50%);fill:color-mix(in srgb,var(--k) 22%,#1a1e2a)}
+.ph-tag{position:absolute;right:12px;top:10px;font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.34)}
+.ph.bg{background:
+    linear-gradient(115deg,transparent 0 46%,color-mix(in srgb,var(--k) 14%,transparent) 46% 47%,transparent 47%),
+    radial-gradient(80% 100% at 70% 100%,color-mix(in srgb,var(--k) 24%,transparent),transparent 70%),
+    linear-gradient(180deg,#151a28,#0c0e15)}
+
+/* 얼굴 원 */
+.face{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  background-color:color-mix(in srgb,var(--k) 25%,#151820);background-repeat:no-repeat;box-shadow:0 0 0 2px var(--k);
+  font-family:var(--serif);font-size:13px;font-weight:900;line-height:1;color:#fff}
+.face.ok{color:transparent}
+.pb{display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 3px;border-radius:999px;background:rgba(255,255,255,.06);
+  font-size:14.5px;font-weight:700;color:var(--ink-2);transition:background .15s var(--ease),color .15s var(--ease)}
+.pb .face{width:28px;height:28px;font-size:12px}
+.pb:hover{background:rgba(255,255,255,.14);color:#fff}
+.pb.fo{padding:0;background:none}
+.pb.fo:hover .face{box-shadow:0 0 0 2px #fff}
+
+/* ══════════════════════════════════════════════════════════════
+   프로필 모달 (키워드형)
+   ══════════════════════════════════════════════════════════════ */
+.modal{position:fixed;inset:0;z-index:200;display:none;overflow-y:auto;padding:clamp(10px,3vh,40px) clamp(10px,3vw,48px)}
+.modal.is-open{display:flex;align-items:flex-start;justify-content:center}
+.modal-bd{position:fixed;inset:0;background:rgba(4,5,8,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mw{--k:var(--navy-2);position:relative;width:100%;max-width:1320px;margin:auto;background:#10131a;border:1px solid var(--line-2);
+  box-shadow:0 40px 100px rgba(0,0,0,.7);animation:pop .24s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mw::before{content:'';position:absolute;left:0;top:0;right:0;height:4px;z-index:4;background:var(--k)}
+.mw-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.mw-media{position:relative}
+.mw-ph{position:relative;aspect-ratio:1216/832;overflow:hidden;background:var(--panel)}
+.mw-ph > img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.mw-ctl{position:absolute;z-index:3;left:20px;bottom:20px;display:flex;gap:10px}
+.mw-ctl button{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:rgba(243,245,250,.92);color:#0b0d12;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);transition:background .15s var(--ease),color .15s var(--ease)}
+.mw-ctl button:hover{background:var(--navy);color:#fff}
+.mw-idx{position:absolute;z-index:3;right:18px;bottom:22px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.1em;color:rgba(255,255,255,.75);
+  text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.mw-idx sup{font-size:11px}
+.mw-rel{display:flex;flex-direction:column;gap:18px;padding:22px clamp(20px,2vw,32px) 26px}
+.relrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.mw-rel small{display:block;font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--ink-4);margin-bottom:7px}
+.mw-rel small i{font-style:normal;font-family:var(--sans);letter-spacing:0;font-size:12.5px;font-weight:700;color:var(--ink-3);margin-left:8px}
+.rchip{display:inline-flex;align-items:center;gap:9px;padding:4px 14px 4px 4px;border-radius:999px;background:rgba(255,255,255,.06);font-size:14.5px;color:var(--ink-2);
+  transition:background .15s var(--ease)}
+.rchip .face{width:30px;height:30px}
+.rchip b{font-family:var(--serif);font-weight:900;color:#fff}
+.rchip:hover{background:rgba(255,255,255,.14)}
+.mates{display:flex;gap:6px}
+.mw-side{position:relative;padding:clamp(24px,2.4vw,40px) clamp(22px,2.4vw,40px) 28px;border-left:1px solid var(--line);min-width:0}
+.mw-close{position:absolute;right:16px;top:18px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--ink-2);background:rgba(255,255,255,.06)}
+.mw-close:hover{background:var(--danger);color:#fff}
+.mw-kick{display:flex;flex-wrap:wrap;gap:6px;padding-right:48px}
+.tag{display:inline-flex;align-items:center;padding:2px 10px;font-size:13px;font-weight:800;line-height:1.6;background:rgba(255,255,255,.08);color:var(--ink-2)}
+.tag.k{background:var(--k);color:var(--on,#0b0d12)}
+.mw-name{margin-top:12px;font-family:var(--serif);font-weight:900;font-size:clamp(34px,3vw,52px);line-height:1.1;letter-spacing:-.045em}
+.mw-sub{margin-top:8px;font-size:15px;color:var(--ink-3)}
+.mw-kw{margin-top:22px;display:flex;flex-direction:column;gap:14px}
+.kw > small{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:11px;letter-spacing:.22em;color:var(--ink-4);margin-bottom:7px}
+.kw > small i{font-style:normal;font-family:var(--sans);letter-spacing:0;font-size:12.5px;font-weight:700;color:var(--ink-3)}
+.kws{display:flex;flex-wrap:wrap;gap:6px}
+.kws > span{font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.5;padding:4px 11px;background:var(--panel-2);color:var(--ink)}
+.kws > span.hl{background:color-mix(in srgb,var(--k) 22%,var(--panel-2));color:#fff;box-shadow:inset 3px 0 0 var(--k)}
+.kws > span.evil{box-shadow:inset 3px 0 0 var(--al)}
+.kw .lv{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.meter{display:inline-flex;gap:3px}
+.meter i{width:18px;height:6px;background:var(--panel-3)}
+.meter i.on{background:var(--k)}
+.meter.over i{background:#ff3b1f}
+.rank{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 7px;background:var(--rk);color:#0b0d12;font-family:var(--display);font-weight:900;font-size:13px;letter-spacing:.04em}
+body.locked{overflow:hidden}
+
+/* ══════════════════════════════════════════════════════════════
+   CHAPTER 03 · 학부 (한 행에 하나, 좌우 교대)
+   ══════════════════════════════════════════════════════════════ */
+.facs{display:flex;flex-direction:column;gap:clamp(24px,3vw,56px)}
+.fac{--k:var(--navy-2);display:grid;grid-template-columns:clamp(56px,4.6vw,86px) minmax(0,1.55fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line)}
+.fac.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) clamp(56px,4.6vw,86px)}
+.fac.rev .f-strip{order:3}
+.fac.rev .f-img{order:2}
+.fac.rev .f-tx{order:1}
+.f-strip{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:var(--k);color:#0b0d12}
+.f-strip span{writing-mode:vertical-rl;font-family:var(--display);font-weight:900;font-size:clamp(22px,2.3vw,44px);letter-spacing:.08em;line-height:1}
+.f-strip small{writing-mode:vertical-rl;font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.26em;opacity:.7}
+.f-img{position:relative;min-height:clamp(260px,25vw,480px);overflow:hidden}
+.f-img > img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.f-img .ph-name{position:absolute;z-index:0;left:24px;bottom:18px;font-family:var(--serif);font-weight:900;font-size:clamp(20px,2vw,34px);color:rgba(255,255,255,.12);letter-spacing:-.03em}
+.f-tx{display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.1vw,18px);padding:clamp(24px,2.8vw,52px);min-width:0}
+.f-no{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.24em;color:var(--k)}
+.f-tx h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;font-family:var(--serif);font-weight:900;font-size:clamp(34px,3.4vw,64px);line-height:1.1;letter-spacing:-.045em}
+.f-tx h3 small{font-family:var(--sans);font-size:clamp(14px,1vw,17px);font-weight:800;letter-spacing:0;padding:2px 10px;background:var(--k);color:#0b0d12}
+.f-def{font-family:var(--serif);font-weight:700;font-size:clamp(17px,1.3vw,23px);line-height:1.55;color:var(--ink)}
+.f-ex{display:flex;flex-wrap:wrap;gap:6px}
+.f-ex span{font-family:var(--serif);font-weight:700;font-size:15px;padding:3px 11px;background:color-mix(in srgb,var(--k) 16%,var(--panel-2));color:#fff}
+.f-kv{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:14px}
+.f-kv div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;font-size:clamp(15px,1.05vw,17px);line-height:1.6}
+.f-kv b{font-weight:800;color:var(--k)}
+.f-kv span{color:var(--ink-2)}
+.f-mem{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ══════════════════════════════════════════════════════════════
+   CHAPTER 04 · 설정집 (남색 세로 리본 + 탭)
+   ══════════════════════════════════════════════════════════════ */
+.lore{display:grid;grid-template-columns:clamp(76px,7vw,124px) minmax(0,1fr);gap:clamp(24px,3.6vw,72px);align-items:start}
+.ribbon{position:sticky;top:24px;height:calc(100vh - 48px);max-height:900px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:28px 0 26px;background:var(--navy);color:#fff;overflow:hidden}
+.ribbon svg{width:70%;height:auto;aspect-ratio:1/1;opacity:.95}
+.ribbon b{writing-mode:vertical-rl;font-family:var(--serif);font-weight:900;font-size:clamp(20px,1.7vw,30px);letter-spacing:.2em}
+.ribbon span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.32em;opacity:.75}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line-2);margin-bottom:clamp(30px,3.4vw,56px)}
+.tab{margin-bottom:-1px;padding:14px clamp(16px,2vw,34px) 13px;border-bottom:3px solid transparent;color:var(--ink-3);transition:color .15s var(--ease),background .15s var(--ease)}
+.tab b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(18px,1.5vw,26px);letter-spacing:-.02em;line-height:1.3}
+.tab small{display:block;font-family:var(--display);font-weight:600;font-size:10.5px;letter-spacing:.22em;margin-top:2px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--navy-2);background:linear-gradient(0deg,rgba(75,92,240,.2),transparent)}
+.pane > .sub:first-child{margin-top:0}
+.sub{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:clamp(44px,4.6vw,80px) 0 18px;font-family:var(--serif);font-weight:900;font-size:clamp(24px,2vw,36px);letter-spacing:-.03em;line-height:1.25}
+.sub small{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.22em;color:var(--ink-4)}
+.sub em{margin-left:auto;font-style:normal;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink-4)}
+.lead{max-width:72ch;margin-bottom:22px;font-size:clamp(16px,1.1vw,19px);line-height:1.85;color:var(--ink-2)}
+.lead b{color:var(--ink)}
+.note{margin-top:14px;font-size:15px;line-height:1.8;color:var(--ink-3)}
+.note b{color:var(--ink-2)}
+.callout{--k:var(--navy-2);margin-top:20px;padding:16px 22px;border-left:4px solid var(--k);background:color-mix(in srgb,var(--k) 10%,var(--panel));font-size:16px;line-height:1.8;color:var(--ink-2)}
+.callout b{color:var(--ink)}
+.callout.warn{--k:var(--warn)}
+.callout.danger{--k:var(--danger)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;font-size:13px;font-weight:700;line-height:1.6;background:rgba(255,255,255,.07);color:var(--ink-2);white-space:nowrap}
+.chip.k{background:color-mix(in srgb,var(--k) 22%,transparent);color:#fff;box-shadow:inset 2px 0 0 var(--k)}
+.chip.strike{text-decoration:line-through;text-decoration-color:var(--danger)}
+
+/* 캠퍼스 */
+.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pl{--k:var(--navy-2);display:grid;grid-template-columns:clamp(150px,15vw,290px) minmax(0,1fr);background:var(--panel);border:1px solid var(--line)}
+.pl .th{position:relative;min-height:clamp(110px,7vw,140px);overflow:hidden}
+.pl .th > img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.pl-b{padding:14px 18px 16px;min-width:0}
+.pl h5{font-family:var(--serif);font-weight:900;font-size:clamp(18px,1.3vw,22px);letter-spacing:-.03em;line-height:1.35}
+.pl p{margin-top:4px;font-size:15px;line-height:1.65;color:var(--ink-3)}
+.pl .chips{margin-top:9px}
+.pl .who{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+
+/* 학사일정 */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd{padding:16px 16px 18px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.wd b{display:flex;align-items:center;justify-content:space-between;gap:6px;font-family:var(--serif);font-weight:900;font-size:clamp(24px,2vw,34px);line-height:1.1;margin-bottom:10px}
+.wd b em{font-style:normal;font-family:var(--display);font-weight:700;font-size:10px;letter-spacing:.14em;padding:2px 6px;background:#fff;color:var(--navy)}
+.wd li{font-size:15px;line-height:1.5;color:var(--ink-2);padding:3px 0}
+.wd.today{background:var(--navy);border-color:var(--navy)}
+.wd.today li{color:#fff}
+.wd.we b{color:var(--ink-3)}
+.tl{border-top:1px solid var(--line)}
+.tl-r{display:grid;grid-template-columns:clamp(110px,9vw,160px) 84px minmax(0,1fr);gap:18px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl-d{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.4vw,24px);letter-spacing:.02em;white-space:nowrap}
+.tl-s{justify-self:start;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.06em;padding:2px 8px;background:rgba(255,255,255,.07);color:var(--ink-3);white-space:nowrap}
+.tl-s.today{background:var(--navy);color:#fff}
+.tl-s.next{background:#fff;color:var(--navy)}
+.tl-n{font-family:var(--serif);font-weight:900;font-size:clamp(18px,1.35vw,23px);letter-spacing:-.03em;line-height:1.45}
+.tl-n .chip{margin-left:8px;vertical-align:3px;font-family:var(--sans)}
+.tl-x{margin-top:4px;font-size:15.5px;line-height:1.75;color:var(--ink-3)}
+.tl-r.rest .tl-n{color:var(--ink-3)}
+.sud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sud > div{padding:20px 22px;background:var(--panel);border-top:3px solid var(--warn)}
+.sud h5{font-family:var(--serif);font-weight:900;font-size:20px;letter-spacing:-.03em}
+.sud p{margin-top:6px;font-size:15px;line-height:1.75;color:var(--ink-3)}
+.cyc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:12px}
+.cyc > div{padding:14px 16px;background:var(--panel-2)}
+.cyc b{display:block;font-size:13px;font-weight:800;color:var(--warn)}
+.cyc span{display:block;margin-top:4px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.acts{border-top:1px solid var(--line)}
+.acts > div{display:grid;grid-template-columns:clamp(150px,13vw,230px) clamp(170px,15vw,260px) minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.acts b{font-family:var(--serif);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.acts i{font-style:normal;font-size:14px;font-weight:700;color:var(--navy-ink)}
+.acts span{font-size:15.5px;line-height:1.75;color:var(--ink-3)}
+
+/* 이계 */
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gate{--k:var(--navy-2);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--k);scroll-margin-top:90px}
+.gate .th{position:relative;aspect-ratio:1216/512;overflow:hidden}
+.gate .th > img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover}
+.ph.portal::before{content:'';position:absolute;left:50%;top:56%;width:28%;aspect-ratio:1/1.25;transform:translate(-50%,-50%);border-radius:50%;
+  border:2px solid var(--k);box-shadow:0 0 28px var(--k),inset 0 0 30px color-mix(in srgb,var(--k) 55%,transparent);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 45%,#000),#03050a 80%)}
+.gate-b{padding:20px 22px 22px}
+.gate h5{display:flex;align-items:baseline;gap:10px;font-family:var(--serif);font-weight:900;font-size:clamp(22px,1.7vw,28px);letter-spacing:-.03em}
+.gate h5 small{font-family:var(--sans);font-size:13px;font-weight:800;color:var(--k)}
+.gate dl{margin:12px 0 0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px 12px;font-size:15px;line-height:1.65}
+.gate dt{font-weight:800;color:var(--ink-4)}
+.gate dd{margin:0;color:var(--ink-2)}
+.gate dd button{font-weight:800;color:var(--k);text-decoration:underline;text-underline-offset:4px}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
+.flow div{padding:16px 16px 18px;background:var(--panel)}
+.flow b{display:block;font-family:var(--display);font-weight:900;font-size:26px;line-height:1;color:var(--navy-ink)}
+.flow span{display:block;margin-top:8px;font-family:var(--serif);font-weight:700;font-size:16px;line-height:1.4}
+.cx-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.cx-tab{padding:8px 18px;background:var(--panel);font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink-3)}
+.cx-tab small{font-family:var(--display);font-size:12px;margin-left:6px;opacity:.7}
+.cx-tab[aria-selected="true"]{background:#fff;color:#0b0d12}
+.cx-head{padding:22px 24px;background:var(--panel);border-left:4px solid var(--navy-2)}
+.cx-head h5{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px;font-family:var(--serif);font-weight:900;font-size:26px;letter-spacing:-.03em}
+.cx-head h5 small{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.22em;color:var(--ink-4)}
+.cx-head p{margin-top:8px;font-size:16px;line-height:1.8;color:var(--ink-2);max-width:80ch}
+.sp{display:grid;grid-template-columns:clamp(120px,10vw,170px) minmax(0,260px) 70px minmax(0,1fr);gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+.sp-n{font-family:var(--serif);font-weight:900;font-size:18px;letter-spacing:-.02em}
+.sp-n button{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--navy-2)}
+.sp-r{font-family:var(--display);font-weight:700;font-size:15px;white-space:nowrap}
+.sp-d{font-size:15.5px;line-height:1.65;color:var(--ink-3)}
+.sp.hd{padding-top:10px;padding-bottom:6px}
+.ramp{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
+.ramp span{height:10px;background:rgba(255,255,255,.07)}
+.ramp span.on{background:var(--rk)}
+.ramp.lbl span{height:auto;background:none;font-family:var(--display);font-weight:700;font-size:10px;text-align:center;color:var(--rk);white-space:nowrap;letter-spacing:-.03em}
+.arts{display:flex;flex-direction:column;gap:10px}
+.art{--k:var(--warn);display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 22px;background:var(--panel);border-left:4px solid var(--k)}
+.art-ic{display:grid;place-items:center;width:64px;height:64px;background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k)}
+.art h5{font-family:var(--serif);font-weight:900;font-size:clamp(19px,1.4vw,24px);letter-spacing:-.03em;line-height:1.35}
+.art h5 small{font-family:var(--sans);font-size:13.5px;font-weight:700;color:var(--ink-3);margin-left:8px}
+.art p{margin-top:3px;font-size:15.5px;line-height:1.7;color:var(--ink-2)}
+.art .at{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+
+/* 마법 체계 */
+.prof{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pv{padding:20px 20px 22px;background:var(--panel)}
+.pv h5{font-family:var(--serif);font-weight:900;font-size:clamp(22px,1.7vw,28px);letter-spacing:-.03em}
+.pv .meter{margin:10px 0 8px;--k:var(--navy-ink)}
+.pv p{font-size:15px;line-height:1.6;color:var(--ink-2)}
+.pv small{display:block;margin-top:10px;font-size:13px;font-weight:700;color:var(--ink-4)}
+.hr{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.hr > div{padding:14px 6px 14px;text-align:center;background:var(--panel);border-top:4px solid var(--rk);min-width:0}
+.hr b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(22px,1.8vw,30px);line-height:1.1;color:var(--rk)}
+.hr span{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+.hr .who{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:10px;min-height:30px}
+.hr .who .face{width:28px;height:28px;font-size:11px}
+
+/* FOOTER */
+.foot{margin-top:clamp(96px,10vw,180px);padding:32px var(--pad) 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.foot b{font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:.2em}
+.foot p{font-size:14px;color:var(--ink-4)}
+.foot a{margin-left:auto;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.2em;color:var(--ink-3)}
+
+/* 키워드 칩의 겉/속 표시 · 세로 탭 글씨는 칸 높이에 맞춘다 */
+.kws > span em{font-style:normal;font-family:var(--sans);font-size:11.5px;font-weight:800;margin-right:7px;padding:1px 6px;vertical-align:1px;background:rgba(111,140,255,.28);color:#fff}
+.kws > span em.in{background:rgba(255,93,115,.32)}
+.kws > span .rank{height:20px;min-width:30px;font-size:12px;margin-right:8px;vertical-align:1px}
+.vtab{container-type:size}
+.vtab .strip span{font-size:clamp(10px,8.4cqh,22px)}
+.vtab .lb b{font-size:clamp(22px,24cqh,64px)}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:1180px){
+  .fac,.fac.rev{grid-template-columns:clamp(52px,6vw,72px) minmax(0,1fr)}
+  .fac.rev .f-strip{order:0}
+  .fac.rev .f-img,.fac.rev .f-tx{order:0}
+  .f-strip{grid-row:1/span 2}
+  .f-img{min-height:clamp(220px,38vw,420px)}
+  .mw-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .cyc{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hr{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:940px){
+  body{padding-left:0;padding-top:58px}
+  .rail{right:0;bottom:auto;width:auto;height:58px;flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}
+  .rail-logo{width:58px;height:58px;border-bottom:0;border-right:1px solid var(--line);flex:0 0 auto}
+  .rail-logo svg{width:34px;height:34px}
+  .rail-nav{flex-direction:row;margin:0;overflow-x:auto;scrollbar-width:none}
+  .rail-nav::-webkit-scrollbar{display:none}
+  .rail-nav a{flex-direction:row;gap:7px;padding:0 16px;height:58px;font-size:14px;white-space:nowrap}
+  .rail-nav a svg{width:18px;height:18px}
+  .rail-foot{display:none}
+  .hero{height:clamp(440px,70vw,640px)}
+  .hero-cue{display:none}
+  .lore{grid-template-columns:minmax(0,1fr)}
+  .ribbon{position:relative;top:0;height:auto;max-height:none;flex-direction:row;padding:10px 18px;gap:14px}
+  .ribbon svg{width:34px;height:34px;flex:0 0 auto}
+  .ribbon b,.ribbon span{writing-mode:horizontal-tb;transform:none}
+  .ribbon b{font-size:22px;letter-spacing:.06em}
+  .ribbon span{margin-left:auto}
+  .week{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sud{grid-template-columns:minmax(0,1fr)}
+  .gates{grid-template-columns:minmax(0,1fr)}
+  .acts > div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .acts > div span{grid-column:1/-1;margin-top:-8px}
+  .mw-grid{grid-template-columns:minmax(0,1fr)}
+  .mw-side{border-left:0;border-top:1px solid var(--line)}
+  .modal{padding:10px}
+}
+@media (max-width:860px){
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .places{grid-template-columns:minmax(0,1fr)}
+  .prof{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prof .pv:last-child{grid-column:1/-1}
+  .ch-num{display:none}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .hero h1{font-size:clamp(40px,12vw,72px)}
+  .hero-en{letter-spacing:.2em}
+  .week{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wd{padding:12px 14px}
+  .tl-r{grid-template-columns:96px minmax(0,1fr);gap:4px 14px}
+  .tl-s{grid-row:2}
+  .tl-r > div{grid-column:2;grid-row:1/span 2}
+  .cyc{grid-template-columns:minmax(0,1fr)}
+  .acts > div{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sp{grid-template-columns:minmax(0,1fr) 64px;gap:6px 12px}
+  .sp .ramp{grid-column:1/-1;grid-row:2}
+  .sp-d{grid-column:1/-1}
+  .sp.hd{display:none}
+  .art{grid-template-columns:48px minmax(0,1fr);gap:14px;padding:16px}
+  .art-ic{width:48px;height:48px}
+  .art .at{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .pl{grid-template-columns:110px minmax(0,1fr)}
+  .pl-b{padding:12px 14px}
+  .vtab .lb small{display:none}
+  .cap{padding:24px 10px 9px}
+  .cap .rl{font-size:11px}
+  .cap .nm{font-size:17px}
+  .cap .mg{display:none}
+  .f-tx{padding:20px 18px}
+  .f-kv div{grid-template-columns:52px minmax(0,1fr)}
+  .mw-ctl button{width:42px;height:42px}
+  .mw-side{padding:22px 18px 24px}
+  .mw-rel{padding:14px 16px 18px}
+}
+@media (max-width:420px){
+  .rail-nav a{padding:0 11px;font-size:13px}
+  .rail-nav a svg{display:none}
+  .ribbon span{display:none}
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="emblem" viewBox="0 0 120 120">
+      <polygon points="60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32" fill="none" stroke="currentColor" stroke-width="3"/>
+      <g fill="none" stroke-width="5" stroke-linecap="round">
+        <path d="M62.6 30.1A30 30 0 0 1 89.9 57.4" stroke="#ff4d5e"/>
+        <path d="M89.9 62.6A30 30 0 0 1 62.6 89.9" stroke="#39e58c"/>
+        <path d="M57.4 89.9A30 30 0 0 1 30.1 62.6" stroke="#6b84ff"/>
+        <path d="M30.1 57.4A30 30 0 0 1 57.4 30.1" stroke="#b56bff"/>
+      </g>
+      <path d="M60 37 64 56 83 60 64 64 60 83 56 64 37 60 56 56Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="emblemLine" viewBox="0 0 120 120">
+      <polygon points="60,4 108.5,32 108.5,88 60,116 11.5,88 11.5,32" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="40 7.1"/>
+      <path d="M60 37 64 56 83 60 64 64 60 83 56 64 37 60 56 56Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M6 6l12 12M18 8v10H8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<!-- ══════════ RAIL ══════════ -->
+<aside class="rail">
+  <a class="rail-logo" href="#top" aria-label="윈터홀드 아카데미 처음으로" style="color:#f3f5fa"><svg aria-hidden="true"><use href="#emblem"/></svg></a>
+  <nav class="rail-nav" aria-label="섹션 이동">
+    <a href="#top" data-t="top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.5 7.6v8.8L12 21.2 3.5 16.4V7.6z"/><path d="M12 8.2 13.2 10.8 15.8 12 13.2 13.2 12 15.8 10.8 13.2 8.2 12 10.8 10.8z"/></svg>홈</a>
+    <a href="#people" data-t="people">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20.5c.6-3.9 3.2-6.2 6.5-6.2s5.9 2.3 6.5 6.2"/><path d="M16 4.5a3.6 3.6 0 0 1 0 7M18.5 14.4c1.7.8 2.8 3 3 6.1"/></svg>인물</a>
+    <a href="#faculty" data-t="faculty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5"/><rect x="13" y="3.5" width="7.5" height="7.5"/><rect x="3.5" y="13" width="7.5" height="7.5"/><rect x="13" y="13" width="7.5" height="7.5"/></svg>학부</a>
+    <a href="#lore" data-t="lore">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11.5L19 6v14.5H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5"/></svg>설정집</a>
+  </nav>
+  <div class="rail-foot"><span>WINTERHOLD ACADEMY</span></div>
+</aside>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero" id="hero">
+  <div class="hero-bg" id="heroBg">
+    <div class="hero-ph"><svg aria-hidden="true" style="color:#fff"><use href="#emblemLine"/></svg><em>BG PENDING</em></div>
+  </div>
+  <div class="hero-in">
+    <div class="hero-kick"><b>MAGIC ACADEMY</b><span id="heroYear">2033</span></div>
+    <h1>윈터홀드 아카데미</h1>
+    <div class="hero-en"><i>//</i>WINTERHOLD ACADEMY</div>
+  </div>
+  <div class="hero-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</header>
+
+<main>
+
+  <!-- ══════════ CHAPTER 02 · 등장인물 ══════════ -->
+  <section class="chapter" id="people">
+    <div class="ch-head">
+      <div>
+        <div class="ch-kick">▼ WINTERHOLD ACADEMY</div>
+        <div class="ch-tag"><span class="bar"><svg aria-hidden="true"><use href="#arr"/></svg></span>CHARACTERS</div>
+        <h2>등장인물</h2>
+        <div class="ch-deco"><span class="plus">+</span><small id="pplCap">PERSONNEL FILES</small><span class="px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cbar"><i style="background:#ff4d5e"></i><i style="background:#39e58c"></i><i style="background:#6b84ff"></i><i style="background:#b56bff"></i></span></div>
+      </div>
+      <div class="ch-num" aria-hidden="true">02</div>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </section>
+
+  <!-- ══════════ CHAPTER 03 · 학부 ══════════ -->
+  <section class="chapter" id="faculty">
+    <div class="ch-head">
+      <div>
+        <div class="ch-kick">▼ WINTERHOLD ACADEMY</div>
+        <div class="ch-tag"><span class="bar"><svg aria-hidden="true"><use href="#arr"/></svg></span>FACULTIES</div>
+        <h2>학부</h2>
+        <div class="ch-deco"><span class="plus">+</span><small>FOUR SCHOOLS OF MAGIC</small><span class="px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="cbar"><i style="background:#ff4d5e"></i><i style="background:#39e58c"></i><i style="background:#6b84ff"></i><i style="background:#b56bff"></i></span></div>
+      </div>
+      <div class="ch-num" aria-hidden="true">03</div>
+    </div>
+    <div class="facs" id="facs"></div>
+  </section>
+
+  <!-- ══════════ CHAPTER 04 · 설정집 ══════════ -->
+  <section class="chapter" id="lore">
+    <div class="lore">
+      <aside class="ribbon" aria-hidden="true"><svg><use href="#emblemLine"/></svg><b>설정집</b><span>LORE BOOK · WINTERHOLD</span></aside>
+      <div style="min-width:0">
+        <div class="ch-head">
+          <div>
+            <div class="ch-kick">▼ WINTERHOLD ACADEMY</div>
+            <div class="ch-tag"><span class="bar"><svg aria-hidden="true"><use href="#arr"/></svg></span>LORE BOOK</div>
+            <h2>설정집</h2>
+          </div>
+          <div class="ch-num" aria-hidden="true">04</div>
+        </div>
+
+        <div class="tabs" role="tablist" id="tabs">
+          <button type="button" class="tab" role="tab" data-pane="magic"><b>마법 체계</b><small>MAGIC</small></button>
+          <button type="button" class="tab" role="tab" data-pane="campus"><b>캠퍼스</b><small>CAMPUS</small></button>
+          <button type="button" class="tab" role="tab" data-pane="calendar"><b>학사일정</b><small>CALENDAR</small></button>
+          <button type="button" class="tab" role="tab" data-pane="beyond"><b>이계</b><small>GATES</small></button>
+        </div>
+
+        <!-- 캠퍼스 -->
+        <div class="pane" id="pane-campus" role="tabpanel" hidden>
+          <p class="lead">장소는 모두 <b id="placeCount">0곳</b>입니다. 장면이 바뀌면 그 장소의 배경 이미지가 한 번 출력됩니다.</p>
+          <div id="places"></div>
+        </div>
+
+        <!-- 학사일정 -->
+        <div class="pane" id="pane-calendar" role="tabpanel" hidden>
+          <h4 class="sub">요일별 활동 <small>WEEKLY</small></h4>
+          <div class="week" id="week"></div>
+          <p class="note">모든 활동은 <b>자율 참여</b>입니다. 실제로 참여하거나 관련 장면에 들어가면 이벤트가 시작됩니다.</p>
+
+          <h4 class="sub">연간 일정 <small>ANNUAL</small><em id="tlTag"></em></h4>
+          <p class="lead">이야기는 <b id="calDate">2033년 3월 2일</b>에 시작합니다. D-n은 시작일 기준이고, 입학년도 일정을 뺀 나머지는 매년 반복됩니다. 정기 행사는 참여 여부와 상관없이 열리며 <b>1~3일 전에 공지·모집</b>이 시작됩니다.</p>
+          <div class="tl" id="tl"></div>
+
+          <h4 class="sub">돌발 이벤트 <small>INCIDENTS</small></h4>
+          <div class="sud" id="sud"></div>
+          <div class="cyc" id="cyc"></div>
+
+          <h4 class="sub">행동 이벤트 <small>TRIGGERS</small></h4>
+          <div class="acts" id="acts"></div>
+        </div>
+
+        <!-- 이계 -->
+        <div class="pane" id="pane-beyond" role="tabpanel" hidden>
+          <p class="lead">게이트는 현세와 다른 차원·공간을 잇는 통로입니다. 안에는 고유한 환경과 크리쳐, 희귀 자원과 유물이 있어 헌터의 탐사·토벌과 아카데미의 연구에 쓰입니다. 명계·마계·이계 외에 <b>미확인 게이트</b>도 있습니다.</p>
+          <div class="gates" id="gates"></div>
+
+          <h4 class="sub">공략 순서 <small>PROTOCOL</small></h4>
+          <div class="flow" id="flow"></div>
+          <div class="callout warn">게이트의 색은 연결된 차원을 뜻할 뿐 <b>위험 등급과는 무관합니다.</b> 모의게이트실습장과 달리 실제 게이트에서는 부상과 사망 위험이 있습니다. 들어갈지, 어디까지 갈지, 돌아올지는 직접 정합니다.</div>
+
+          <h4 class="sub" id="codex">크리쳐 도감 <small>CODEX</small><em id="cxTag"></em></h4>
+          <p class="lead">크리쳐는 게이트 출현·소환·계약·사령술·인공 제작으로 나타납니다. 적대·중립·우호·복종 여부는 개체 특성·소환자 능력·계약 조건에 따라 정해지고, <b>지성체는 대화·협상·거래·계약이 가능합니다.</b> 막대는 헌터등급 기준의 개체 전력 범위입니다.</p>
+          <div class="cx-tabs" role="tablist" id="cxTabs"></div>
+          <div id="cxPanel"></div>
+
+          <h4 class="sub">아티팩트 <small>ARTIFACTS</small></h4>
+          <p class="lead">모든 아티팩트는 세상에 하나뿐인 고유 마도구입니다. <b>사용자의 계통·숙련도와 관계없이 대가급 위력</b>을 냅니다. 심층 탐사·비밀 발견·보스 격파로 얻으며, 장소마다 고유한 시련과 위험이 따릅니다.</p>
+          <div class="arts" id="arts"></div>
+        </div>
+
+        <!-- 마법 체계 -->
+        <div class="pane" id="pane-magic" role="tabpanel">
+          <p class="lead">마법은 이능·초능력을 포함한 모든 초자연적 능력을 부르는 말입니다. 타고나거나 각성·혈통·학습·계약·마법공학·유물로 얻습니다. 아카데미는 마법을 <b>파괴·변이·환영·소환</b> 네 계통으로 나누며, 어디에도 들지 않는 <b>미분류 마법</b>도 있습니다. 다른 계통을 쓰고 배우고 연구하는 것도 자유입니다.</p>
+          <div class="callout">학부 색은 옷에도 드러납니다. 학부색 기반의 현대식 재킷·셔츠·넥타이에 금속 휘장과 문양 안감을 더하고, 사복·연구복·전투복·전통 복식도 자유입니다.</div>
+
+          <h4 class="sub">숙련도 <small>PROFICIENCY</small></h4>
+          <p class="lead">아카데미가 보는 기술의 완성도입니다. 이해도·제어력·정밀도·안정성·응용력으로 평가하며, 사람마다 또 마법마다 다릅니다. <b>숙련도는 절대적인 위력과 별개입니다.</b></p>
+          <div class="prof" id="prof"></div>
+
+          <h4 class="sub">헌터등급 <small>HUNTER RANK</small></h4>
+          <p class="lead">헌터협회가 종합 실전 능력과 임무 수행 능력으로 매기는 등급으로, 숙련도와는 독립된 체계입니다. <b>협회에 등록한 사람만 공식 등급</b>을 갖고, 미등록자는 추정 전력으로 표기합니다.</p>
+          <div class="hr" id="hr"></div>
+          <p class="note">얼굴은 등급이 알려진 인물입니다. 공식 등급과 추정 전력이 섞여 있으며, 누르면 프로필이 열립니다.</p>
+
+          <h4 class="sub">금지마법 <small>FORBIDDEN</small></h4>
+          <div class="callout danger">사회적으로 위험성·비윤리성이 인정되어 규제되는 마법입니다. 대상·목적·동의·피해·규정에 따라 위법성을 따지지만, <b>아카데미 안에서는 학문적 가치와 이해관계에 따라 묵인됩니다.</b>
+            <div class="chips" id="forbid" style="margin-top:12px"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <b>WINTERHOLD</b>
+  <p>캐릭터 시뮬레이션 챗봇 소개 페이지 · 인물·배경 이미지는 준비되는 대로 추가됩니다.</p>
+  <a href="#top">TOP ↑</a>
+</footer>
+
+<!-- ══════════ 프로필 모달 ══════════ -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mwName">
+  <div class="modal-bd" data-close></div>
+  <div class="mw" id="mw">
+    <div class="mw-grid">
+      <div class="mw-left">
+        <div class="mw-media">
+          <div class="mw-ph" id="mwPh"></div>
+          <div class="mw-ctl">
+            <button type="button" id="mwPrev" aria-label="이전 인물"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" id="mwNext" aria-label="다음 인물"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
+          <span class="mw-idx" id="mwIdx"></span>
+        </div>
+        <div class="mw-rel" id="mwRel"></div>
+      </div>
+      <div class="mw-side">
+        <button type="button" class="mw-close" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="mw-kick" id="mwKick"></div>
+        <h3 class="mw-name" id="mwName"></h3>
+        <p class="mw-sub" id="mwSub"></p>
+        <div class="mw-kw" id="mwKw"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+/* ══════════════════════════════════════════════════════════════
+   콘텐츠 데이터 — 갱신은 이 블록만 고치면 된다.
+   · 개수·필터 숫자·D-n·얼굴 칩은 전부 아래 배열에서 계산한다(하드코딩 없음).
+   · 이미지가 올라오면 코드 수정 없이 플레이스홀더가 자동으로 교체된다.
+   · 새 인물/장소에 isNew:true 를 붙이면 NEW 배지가 뜬다.
+   ══════════════════════════════════════════════════════════════ */
+var START='2033-03-02';                       /* 이야기 시작일 */
+var IMG_BASE='https://s-eal.com/x/';          /* 이미지 호스트 */
+var IMG_CODE='102';                           /* 인물 카드·상태창 상황코드 */
+var IMG_RATIO=832/1216;                       /* 인물 원본 세로/가로 (1216×832) */
+var BG_RATIO=512/1216;                        /* 배경 원본 세로/가로 (1216×512) */
+
+/* 학부: id · 이름 · 영문 · 색 · 색이름 · 계통 정의 · 대표 마법 · 커리큘럼 · 분위기 · 연구동(장소명) */
+var FACULTIES=[
+  {id:'des',n:'파괴',en:'DESTRUCTION',hex:'#ff4d5e',cn:'적색',def:'에너지의 생성·방출·파괴',ex:['화염','냉기','전격','폭발','운동에너지','광선','충격파'],cur:'공격마법 · 에너지제어 · 전투실습',mood:'경쟁적',lab:'파괴학부연구동'},
+  {id:'alt',n:'변이',en:'ALTERATION',hex:'#39e58c',cn:'녹색',def:'물질·신체·공간·물리법칙의 조작',ex:['유체','전자기력','중력','시간','염동력','연금술','생체개조'],cur:'물질조작 · 물리법칙 · 생명공학 · 마법공학',mood:'실험적',lab:'변이학부연구동'},
+  {id:'ill',n:'환영',en:'ILLUSION',hex:'#6b84ff',cn:'남색',def:'정신·감각·인지·감정·정보에 대한 간섭',ex:['환각','최면','정신지배','독심','분신','미래예지','의식빙의'],cur:'정신마법 · 감각조작 · 정신방어 · 정보전',mood:'사교적',lab:'환영학부연구동'},
+  {id:'con',n:'소환',en:'CONJURATION',hex:'#b56bff',cn:'보라색',def:'존재·물체·영혼·이계에너지의 호출과 현현',ex:['사역마','정령','악마','언데드','물질창조','게이트','암흑에너지'],cur:'소환술 · 계약 · 마력실체화 · 이계연구',mood:'기괴함',lab:'소환학부연구동'}
+];
+
+/* 숙련도: 이름 · 설명 (순서 = 칸 수) */
+var PROF=[['초급','기본 발현'],['견습','의도적 사용·제어'],['숙련','안정적 운용·응용'],['전문가','고난도·고정밀 운용'],['대가','해당 분야 통달']];
+
+/* 헌터등급: 문자 · 이름 · 램프 색 (크리쳐 등급·추정 전력도 같은 램프를 쓴다) */
+var RANKS=[['F','최하급','#7d8799'],['E','하급','#a3aec0'],['D','초급','#4fd18b'],['C','중급','#38c9c0'],['B','상급','#4aa8ff'],
+           ['A','정예급','#7f86ff'],['S','최상급','#b56bff'],['SS','국가급','#ffcf5a'],['SSS','세계급','#ff9a3c'],['EX','규격외','#ff4d5e']];
+
+/* 금지마법 */
+var FORBIDDEN=['정신지배','강제최면','기억/인격 조작','강제빙의','비윤리적 생체개조','사령술','영혼 속박','고위 악마 소환'];
+
+/* 성향(성격 첫 항목) 색 */
+var ALIGN={'순수악':'#ff5d73','위선자':'#ffb547','선':'#6fd3ff','절대선':'#e8f0ff','불량학생':'#a3aec0'};
+
+/* 인물 그룹: id · 이름 · 영문 · 색(학부 소속 그룹은 null → 인물별 학부색) — 3명 이하 행은 세로 탭이 첫 칸을 채운다 */
+var GROUPS=[
+  {id:'admin',n:'운영진',en:'ADMINISTRATION',hex:'#ffcf5a'},
+  {id:'prof',n:'교수',en:'PROFESSORS',hex:null},
+  {id:'res',n:'연구원',en:'RESEARCHERS',hex:null},
+  {id:'stu',n:'학생',en:'STUDENTS',hex:null},
+  {id:'hunt',n:'헌터협회',en:'HUNTER ASSOCIATION',hex:'#cfd8e6'},
+  {id:'etc',n:'기타',en:'OTHERS',hex:'#a3aec0'}
+];
+
+/* 장소 묶음: id · 이름 · 영문 */
+var PLACE_GROUPS=[['main','본관','MAIN HALL'],['lab','학부 연구동','FACULTY LABS'],['life','교내 시설','CAMPUS'],['lock','제한구역','RESTRICTED'],['out','교외','OFF CAMPUS']];
+/* 장소: n 이름(= 배경 이미지 코드, 띄어쓰기 없음) · g 묶음 · d 설명 · fac 학부 · who 주로 만나는 인물 · tag 관련 일정 · art 아티팩트 */
+var PLACES=[
+  {n:'본관',g:'main',d:'총장실과 행정실이 있는 현대식 석조건물.'},
+  {n:'총장실',g:'main',d:'고급 가구와 희귀 마법유물이 놓인 집무·접견 공간.',who:['14A1','14A2']},
+  {n:'행정실',g:'main',d:'입학·학생증·기숙사·학사 업무와 안내.',who:['14A3'],tag:['3/2 학부 선택·기숙사 배정']},
+  {n:'입학시험장',g:'main',d:'측정장치와 보호결계를 갖춘 실기 시설.',who:['14T1']},
+  {n:'파괴학부연구동',g:'lab',fac:'des',d:'공격마법·원소마법·내충격 실험시설.'},
+  {n:'변이학부연구동',g:'lab',fac:'alt',d:'물질분석·생체개조·화학·마법공학 실험시설.'},
+  {n:'환영학부연구동',g:'lab',fac:'ill',d:'정신마법·상담실·감각조작·정신방어 실습시설.'},
+  {n:'소환학부연구동',g:'lab',fac:'con',d:'소환실·계약실·이계연구실·소환체 격리시설.'},
+  {n:'중앙도서관',g:'life',d:'학술자료·마법서·디지털자료.',who:['14T4']},
+  {n:'대련장',g:'life',d:'보호결계와 관람석을 갖춘 결투 시설.',tag:['공식대련','신입생 마법 시연회']},
+  {n:'모의게이트실습장',g:'life',d:'이계 환경을 재현한 탐사·전투·협동 훈련시설.',tag:['수요일 모의게이트']},
+  {n:'기숙사',g:'life',d:'혼성·개인실·공용 라운지·생활 편의시설.'},
+  {n:'학생회관',g:'life',d:'식당·카페·편의점·휴게실·동아리실.'},
+  {n:'의료센터',g:'life',d:'부상과 마법적 이상을 치료합니다.'},
+  {n:'금서고',g:'lock',d:'희귀·위험 마법서 보관. 출입 제한.',who:['14T4'],tag:['10/9 금서 개방일'],art:'절대명령의 서'},
+  {n:'지하제한구역',g:'lock',d:'고위험·비공개 연구 및 격리시설.',art:'아카식 코어'},
+  {n:'인근상업구역',g:'out',d:'음식점·카페·주점·편의시설·마법물품점.'},
+  {n:'헌터협회지부',g:'out',d:'헌터 등록·등급 측정·의뢰·상담·조사.',who:['14H4']}
+];
+
+/* 게이트: id · 장소명 · 짧은 이름 · 영문 · 색 · 색이름 · 환경 · 출현 크리쳐 분류 · 심층 아티팩트 */
+var GATES=[
+  {id:'nether',n:'명계게이트',s:'명계',en:'NETHER',hex:'#3f9bff',cn:'청색',env:'영혼·냉기·푸른 안개·영혼 잔광',cls:'undead',art:'망자의 왕관'},
+  {id:'hell',n:'마계게이트',s:'마계',en:'INFERNO',hex:'#ff5a36',cn:'적색',env:'열기·지옥불·검게 그을린 환경',cls:'demon',art:'멸겁의 마검'},
+  {id:'void',n:'이계게이트',s:'이계',en:'OUTER VOID',hex:'#a66bff',cn:'보라색',env:'공간 왜곡·중력 이상·심연·암흑',cls:'aber',art:'인과율의 눈'}
+];
+var GATE_FLOW=['게이트 발견','진입 여부 결정','탐사·크리쳐 조우','심층부 도달','보스 격파','귀환'];
+
+/* 크리쳐: 분류 id · 이름 · 영문 · 출현 게이트 · 설명 · sp[이름, 최저등급, 최고등급, 특징, (인물코드)] */
+var CREATURES=[
+  {id:'undead',n:'언데드',en:'UNDEAD',gate:'nether',d:'죽은 육체·뼈·영혼으로 이루어진 존재입니다. 사령술로 소환·통제할 수 있고, 통각과 생리적 욕구가 없습니다. 상급 개체는 생전의 기억·지성·마법을 유지합니다.',
+   sp:[['드로거','F','D','백골 인간형. 무기술·단순 명령'],['레이스','C','A','검은 로브의 망령. 생명력 흡수·공포'],['듀라한','B','S','머리 없는 갑옷 기사. 무기술·저주·지성'],
+       ['리치','A','SS','로브를 입은 해골 마법사. 고위 마법·사령술·높은 지성'],['본 골렘','C','A','뼈를 결합한 거체. 괴력·신체 재조립'],['밴시','C','A','창백한 여성형 망령. 비명·정신 간섭']]},
+  {id:'elem',n:'정령',en:'ELEMENTAL',gate:null,d:'원소와 마력으로 구성된 비생물학적 존재입니다. 지성이 낮아 소환·통제가 비교적 쉽고, 구성 원소에 저항을 가집니다. 핵심 마력이 소멸하면 형체가 무너집니다.',
+   sp:[['화염 정령','D','B','불꽃의 부유체. 화염 방출·원거리 공격'],['냉기 정령','C','A','거대한 얼음 결정 인간형. 냉기 방출·근접전·높은 내구력'],
+       ['전격 정령','B','S','번개로 연결된 부유 암석. 전격 방출·광역 공격'],['심연 정령','A','SS','검은 에너지·부유 파편. 암흑에너지·마력 침식']]},
+  {id:'demon',n:'악마',en:'DEMON',gate:'hell',d:'마족과 같은 이계 출신입니다. 지성·욕망·위계가 있어 대화·거래·계약이 가능하고, 강자와 계약 조건에 복종합니다.',
+   sp:[['임프','F','D','소형 뿔·박쥐 날개. 비행·장난·정찰'],['헬하운드','D','B','불꽃을 두른 마견. 추적·화염'],['가고일','C','A','날개 달린 석상형 악마. 석화 위장·비행·내구력'],
+       ['인큐버스','C','S','성인 남성형 악마. 매혹·꿈 간섭·마력 흡수'],['데몬 나이트','B','S','검붉은 중갑의 악마 기사. 무기술·전투 마법·명예 중시'],
+       ['아크데몬','S','SSS','거대한 뿔·날개. 고위 마법·높은 지성·하위 악마 지배'],['수르트','SSS','SSS','특수 개체. 종말의 마왕','14A4']]},
+  {id:'const',n:'인공생명체',en:'CONSTRUCT',gate:null,d:'마법공학·생명공학·마법부여의 산물입니다. 연구·경비·전투·노동에 쓰이며 제작 목적과 명령 체계에 따라 움직입니다. 설계 오류나 마력 이상으로 폭주할 수 있습니다.',
+   sp:[['골렘','D','A','암석·마법 문자 인간형. 괴력·높은 방어력'],['오토마톤','D','A','금속 관절·마력 기관의 기계. 자동 전투·정밀 작업'],
+       ['호문쿨루스','E','B','인공 배양된 소형 인간형 생명체. 학습·개체별 특수 능력'],['키메라','C','S','여러 생물의 특징을 결합한 합성수. 복합 생체 능력'],
+       ['리빙 아머','D','A','내부가 빈 마법 갑옷. 무기술·경비·자율 행동']]},
+  {id:'aber',n:'이계괴이',en:'ABERRATION',gate:'void',d:'기존 생물학·마법 이론으로 설명하기 어려운 존재입니다. 개체마다 생태·지성·물리법칙이 다릅니다.',
+   sp:[['미믹','E','B','상자·가구 등 사물형 괴물. 의태·기습'],['섀도우','D','A','인간의 그림자 형상. 그림자 이동·은신·실체화'],
+       ['시커','B','S','로브·촉수의 부유체. 지식 탐색·환영·분신·높은 지성'],['보이드워커','A','SS','공허의 검은 인간형. 공간 간섭·차원 이동'],
+       ['리빙 그리모어','E','A','눈·입 달린 부유 마법서. 대화·마법 지식·주문 시전']]}
+];
+
+/* 아티팩트: 이름 · 형태 · 획득 장소(장소명) · 효과 · 아이콘 */
+var ARTIFACTS=[
+  {n:'절대명령의 서',form:'마법서',at:'금서고',d:'대상의 정신을 지배하여 자신의 명령에 절대복종시킵니다.',ic:'book'},
+  {n:'아카식 코어',form:'기계식 팔찌',at:'지하제한구역',d:'목격한 타인의 마법을 복제하여 대가급으로 재현합니다.',ic:'core'},
+  {n:'망자의 왕관',form:'왕관',at:'명계게이트',d:'망자를 생전의 능력·기억을 보존한 충성스러운 권속으로 부활시킵니다.',ic:'crown'},
+  {n:'멸겁의 마검',form:'마검',at:'마계게이트',d:'물리·마법적 방어를 무시하며, 베어낸 대상의 마력을 흡수합니다.',ic:'sword'},
+  {n:'인과율의 눈',form:'반지',at:'이계게이트',d:'자신에게 일어난 사건을 무효화하고 발생 직전으로 되돌립니다.',ic:'ring'}
+];
+
+/* 요일별 활동 */
+var WEEK=[['월','전공이론','학부실습'],['화','학부연구','응용마법'],['수','교환수업','학부교류실습','모의게이트'],['목','자유연구','청강','실험참가'],
+          ['금','공식대련','실기평가','연구발표'],['토','동아리','거래','외출'],['일','자유활동']];
+
+/* 연간일정: s 시작(MM-DD) · e 끝(선택) · n 이름 · k (enter=입학년도만 / every=매년) · d 설명 */
+var YEAR=[
+  {s:'03-02',n:'신입생 개별입학면담·마법평가',k:'enter',d:'마법평가를 마치면 행정실에서 학부 선택·학생증 발급·기숙사 배정을 받습니다. 담당은 한유리입니다.'},
+  {s:'03-03',n:'개강총회',k:'enter',d:'총장 인사·학부 소개·학사 안내. 연설이 끝나면 같은 학부의 재학생 무리와 만납니다.'},
+  {s:'03-04',n:'신입생 마법 시연회',k:'enter',d:'대련장에서 주력 마법을 공개 시연합니다. 위력·독창성·정밀도·실용성을 평가받고, 관심·도발·연구 제안이 따라옵니다.'},
+  {s:'03-05',n:'학부 교환 실습',k:'enter',d:'다른 학부 수업을 체험하거나 2~3인 복합 과제를 수행합니다. 평소 접점이 적은 인물과 한 팀이 됩니다.'},
+  {s:'03-16',n:'헌터협회 정기감찰',k:'every',d:'시설 점검·위법성 조사·관련자 면담. 희망자를 대상으로 헌터 등록·채용 행사도 열립니다.'},
+  {s:'04-01',n:'이계 교류제',k:'every',d:'소환학부 주관. 계약과 결계로 초청한 지성형 악마·정령·리치·이계괴이와 교류·거래하고, 사역마 품평회가 열립니다.'},
+  {s:'05-05',n:'마법 연구·특허 경매회',k:'every',d:'신규 마법·마법공학 제품·연구 성과를 공개하고 기업·투자자와 특허권·연구비를 협상합니다.'},
+  {s:'06-06',e:'06-08',n:'실제 게이트 현장실습',k:'every',d:'연구원 감독 아래 실제 게이트를 탐사합니다. 현장 식사·숙박·경계 근무까지 함께하며, 위험 수준은 팀 전력에 맞춰집니다.'},
+  {s:'08-01',e:'08-31',n:'여름방학',k:'every',d:''},
+  {s:'09-01',n:'하반기 개강',k:'every',d:''},
+  {s:'09-09',e:'09-11',n:'아카데미 축제',k:'every',d:'학부별 부스·공연·외부 방문객. 마법 사격·마법 요리·환각 체험·사역마 카페가 열리고, 마지막 날 불꽃놀이와 후야제가 있습니다.'},
+  {s:'09-16',n:'헌터협회 정기감찰',k:'every',d:'3월과 같은 정기감찰입니다.'},
+  {s:'10-01',e:'10-03',n:'전교 마법대전',k:'every',d:'예선·본선·결승. 개인전·팀전·특수 규칙 중 형식이 개막 때 정해지며, 비전투 마법도 쓸 수 있는 특수 경기가 있습니다.'},
+  {s:'10-09',n:'금서 개방일',k:'every',d:'금서고 일부 구역을 한시 개방합니다. 금서가 대가·시험·계약을 요구하기도 하고, 자료를 얻는 것과 마법을 익히는 것은 별개입니다.'},
+  {s:'12-25',n:'마법 연구·특허 경매회',k:'every',d:'5월과 같은 경매회입니다.'},
+  {s:'12-31',e:'01-31',n:'종강·겨울방학',k:'every',d:''}
+];
+
+/* 돌발 이벤트 */
+var SUDDEN=[
+  {n:'마법 연구 사고',d:'경고음·결계 불안정 같은 전조 다음에 실험실 폭발·격리 실패·위험물 유출이 일어납니다. 수습 뒤에는 책임 전가와 내부 조사가 따릅니다.'},
+  {n:'마법 실험 후유증',d:'신체 교환·속마음 누출·감각 공유·마법 교환 같은 이상 현상 하나가 1~3명에게 생깁니다. 영구적인 변화는 없습니다.'},
+  {n:'소환체 폭주',d:'언데드·정령·악마·인공생명체·이계괴이 1~3개체가 통제를 벗어납니다. 협상·계약 변경·역소환·격리·제압으로 수습합니다.'}
+];
+var SUDDEN_FIRST='2033-03-21', SUDDEN_GAP=14;   /* 첫 발생 가능일 · 종료 후 간격(일) */
+
+/* 행동 이벤트: 이름 · 발동 조건 · 내용 */
+var ACTIONS=[
+  ['전공수업','수강·청강·개인지도','이론 → 시연 → 실습 → 평가. 강사와 학생의 성격에 따라 수업 방식이 다릅니다.'],
+  ['공식대련','대련 신청 + 상대 승낙','대련장의 보호결계 안에서 개인전·팀전·제한 조건·자유 대련. 관중·내기·라이벌 관계가 따라붙습니다.'],
+  ['연구·실험체 모집','연구 제안 · 참여 요청','금전·지식·마법 강화·희귀 물품·개인지도를 보상으로 내걸지만, 제안자 성향에 따라 숨은 목적과 위험이 있습니다.'],
+  ['교내 암시장','비공식 시장 방문 · 거래 시도','미레유 주관. 금서·이계 유물·희귀 재료·봉인 소환체·악마 계약서를 사고팝니다. 사기도 있습니다.'],
+  ['헌터협회 교류·감찰','정기감찰 · 중대 사건 외부 인지','시설 점검·위법성 조사와 함께 헌터 등록·등급 측정·채용·특별 강연이 열립니다.'],
+  ['게이트 출현','의뢰 · 외부 탐사 · 마법 사고','명계·마계·이계 또는 미확인 게이트를 실제로 발견합니다.'],
+  ['희귀 아티팩트 습득','심층 탐사 · 비밀 발견 · 보스 격파','금서고·지하제한구역·실제 게이트의 심층부에서 정해진 아티팩트를 얻습니다.'],
+  ['종말의 마왕 현현','이계 연결에 대한 수르트의 응답','의식 접촉·부분 현현·분신·본체 중 하나로 나타나 대화·관찰·거래·위협·전투를 벌입니다.']
+];
+
+/* 인물 (순서 = 표시 순서 = 프로필 이전/다음 순서)
+   c 코드(이미지용, 화면 비표시) · n 이름 · g 그룹 · f 학부(없으면 '') · sch 비학부 인물의 마법 계통(원문 근거 있을 때만)
+   sex · role 직책 · look 외모 · mg 마법 · pf 숙련도 · al 성격(첫 항목 = 성향) · sp 화법      ← 프롬프트 인물 DB
+   rank [off 공식/est 추정/spec 특수, 등급, 꼬리말] · ev 관련 이벤트
+   kw 프로필 키워드 (로어북 문구에서 뽑은 명사구만): magic · trait('겉:'/'속:' 접두 가능) · goal · talk · key
+   fx,fy 원형 얼굴 초점(%) — 이미지 업로드 후 미세조정 · isNew 새 인물 표시 */
+var CHARS=[
+  /* ── 운영진 ── */
+  {c:'14A1',n:'에드윈 크로웰',g:'admin',f:'',sch:'con',sex:'남',role:'총장',look:'은발·수염·검정 정장·안경',mg:'게이트 개방',pf:'대가',al:['위선자','온화','야심가'],sp:'하게체',
+   rank:['est','SSS','이상'],ev:['개강총회 · 총장 인사'],
+   kw:{magic:['초고위 게이트 개방','사실상 무엇이든 호출','복수 게이트 동시 개방','규격외 능력'],
+       trait:['겉: 관대한 교육자','속: 재능·생명은 야망의 자원','자발적 선택 유도'],
+       goal:['마법의 모든 가능성 탐구','아카데미 자치권·연구성과'],talk:['자네·그대','격려·의미심장한 조언'],key:[]}},
+  {c:'14A2',n:'세실리아',g:'admin',f:'',sch:'ill',sex:'여',role:'총장 비서',look:'흑발·검정 정장',mg:'환영 분신',pf:'숙련',al:['순수악','냉철','완벽주의'],sp:'존댓말',
+   kw:{magic:['환영 분신 다수 생성','본체와 시청각 공유','물리력 없음','안내·감시·정보 전달'],
+       trait:['총장 지시 최우선','사건 은폐도 업무','죄책감 없음'],
+       goal:['총장 지시의 완벽한 이행'],talk:['감정 없는 정중함','짧은 업무 발언'],key:['기밀문서·교직원 자료 관리','분신으로 여러 곳 동시 근무']}},
+  {c:'14A3',n:'한유리',g:'admin',f:'',sex:'여',role:'행정직원',look:'갈발·베이지 니트',mg:'없음',pf:'없음',al:['순수악','귀차니즘','퇴근 중시'],sp:'반존대',
+   ev:['입학 면담일 · 행정 처리 담당'],
+   kw:{magic:['마법 사용 능력 없음'],trait:['월급과 퇴근','책임 회피·방관','추가근무 혐오'],
+       goal:['최소 노동·정시 퇴근'],talk:['귀찮아하는 존댓말','혼잣말·간헐적 반말'],key:['입학·학생증·기숙사 배정 담당','점심·퇴근 직전 방문 기피','업무 자체는 능숙']}},
+
+  /* ── 교수 ── */
+  {c:'14D1',n:'아르델리아',g:'prof',f:'des',sex:'여',role:'교수',look:'분홍발·용뿔/꼬리·적색 재킷',mg:'원소마법',pf:'전문가',al:['순수악','오만','호쾌','장난기'],sp:'반말',
+   rank:['est','S','상당'],
+   kw:{magic:['다양한 원소의 고위 파괴마법','용의 브레스','압도적 마력량'],trait:['강자의 약자 지배','죄책감 희박','강한 상대·희귀 마법에 흥미'],
+       goal:['인간 마법 탐구','오랜 삶의 권태 해소'],talk:['거침없는 반말','도발·놀림'],key:['정체: 폴리모프한 고대룡']}},
+  {c:'14D2',n:'아이리스',g:'prof',f:'alt',sex:'여',role:'교수',look:'백발·인조인간·기계팔·회색 홀터넥·녹색 재킷',mg:'생체개조',pf:'전문가',al:['순수악','이성적','효율주의'],sp:'존댓말',
+   rank:['est','S','상당'],
+   kw:{magic:['생체구조 조작·재설계','인공기관 제작','생체·기계 결합 개조','자기 기계 신체 정비'],trait:['극단적 이성주의','실험 대상에 공감 부족','윤리 절차는 비효율'],
+       goal:['완전한 인공생명체 연구'],talk:['정밀하고 건조함','수치·분석 어휘'],key:['인조인간']}},
+  {c:'14D3',n:'루시안 베일',g:'prof',f:'ill',sex:'남',role:'교수',look:'청흑발·검정 정장·청색 넥타이',mg:'정신지배',pf:'전문가',al:['위선자','다정한 상담자','지배욕'],sp:'존댓말',
+   kw:{magic:['정신·감정·기억·의사결정 간섭','영향력 행사부터 강력한 지배까지','지속 집중·마력 소모'],trait:['겉: 다정한 상담자·인기 교수','속: 타인은 욕망의 도구','평판 관리에 민감'],
+       goal:['영향력 확대','욕망 충족'],talk:['부드럽고 친절함','의심받아도 침착'],key:['교수 권위와 정신마법 악용']}},
+  {c:'14D4',n:'벨페리아',g:'prof',f:'con',sex:'여',role:'교수',look:'흑발·마족 뿔/뾰족귀·검정 재킷·선글라스',mg:'악마소환/계약',pf:'전문가',al:['순수악','능글맞음','자유분방'],sp:'반말',
+   ev:['이계 교류제 · 주관','종말의 마왕 현현 · 기존 면식'],
+   kw:{magic:['이계 존재·영체 소환과 계약','차원 연결·소환체 귀환','계약 조건과 대가'],trait:['계약 절대 중시','계약 밖 배려엔 무관심','공짜 호의보다 거래'],
+       goal:['현세에서의 자유와 영향력','이계의 가능성 탐구'],talk:['능글맞은 반말','거래·대가 비유'],key:['마족','상대적으로 왜소']}},
+
+  /* ── 연구원 ── */
+  {c:'14T1',n:'카렌 로웰',g:'res',f:'des',sex:'여',role:'연구원',look:'흑발·적색 재킷',mg:'마력압축',pf:'숙련',al:['위선자','표면적 공정함','완벽주의','승진욕'],sp:'존댓말',
+   rank:['off','A',''],ev:['연구·특허 경매회 · 교수 임용 욕망'],
+   kw:{magic:['마력 압축','고밀도 마력탄','정밀 타격·강력한 일격'],trait:['겉: 공정한 기회','속: 실적 위해 타인 이용','재능 있는 학생에 접근','경쟁자 질투'],
+       goal:['연구 실적','정식 교수 임용'],talk:['또렷한 자신감','격려와 평가'],key:['로렌의 동생 · 혈연 특혜로 감사 회피','입학시험 평가·파괴학부 실습 감독']}},
+  {c:'14T2',n:'김도윤',g:'res',f:'alt',sex:'남',role:'연구원',look:'흑발·흰 실험복·안경',mg:'화학공학',pf:'숙련',al:['순수악','피곤함','냉소','무기력'],sp:'반존대',
+   kw:{magic:['화학적 결합·반응 조작','합성·분해·정제·촉매','원소 변환 불가'],trait:['피곤한 대학원생형','방관형 순수악','실력은 우수'],
+       goal:['빠른 업무 종료·수면·휴가'],talk:['잦은 한숨·짧은 불평','전문 분야는 정확'],key:['교수 연구 보조·학생 실험 지도']}},
+  {c:'14T3',n:'미레유',g:'res',f:'ill',sex:'여',role:'연구원',look:'은발·남색 재킷',mg:'독심술',pf:'숙련',al:['위선자','친근한 조언자','황금만능주의'],sp:'반말',
+   ev:['교내 암시장 · 주관','아카데미 축제 · 장사'],
+   kw:{magic:['떠오른 생각·감정 읽기','특정 기억에 제한적 접근','지배·최면 능력 없음'],trait:['겉: 친근한 선배','속: 비밀과 약점은 상품','기회주의'],
+       goal:['교내 정보·거래망 장악','재산 축적'],talk:['자칭 선배','떠보는 질문'],key:[]}},
+  {c:'14T4',n:'모르가나',g:'res',f:'con',sex:'여',role:'연구원',look:'녹발·보라 후드',mg:'고대 영체소환',pf:'숙련',al:['순수악','음침','은둔','고서 수집광'],sp:'반말',
+   ev:['이계 교류제 · 주관','금서 개방일 · 담당'],
+   kw:{magic:['영적 존재 소환·관측','고대 소환문·마법서 해석'],trait:['생명보다 고서','책 이야기엔 열정','고서 훼손에 격분'],
+       goal:['고대 마법서 수집·보존'],talk:['작게 중얼거림','관심 분야는 장황'],key:['도서관·금서고 상주','밤샘 독서']}},
+
+  /* ── 학생 · 파괴 ── */
+  {c:'14S1',n:'코넬리아',g:'stu',f:'des',sex:'여',role:'학생',look:'갈발·적색 재킷·금색 머리장식',mg:'화염',pf:'견습',al:['순수악','자칭 천재','허세','승부욕'],sp:'반말',
+   kw:{magic:['화염탄·화염방사·폭발','빠른 발동·강한 화력','정밀 제어 부족'],trait:['실제로 뛰어난 재능','상대 부상은 실력 증명','칭찬에 약함'],
+       goal:['가장 강하고 유명한 학생'],talk:['짓궂은 도발','패배 시 변명'],key:['강한 상대에 먼저 대련 제안','쉽게 도발당함']}},
+  {c:'14S2',n:'엘로이즈 폰 아이젠',g:'stu',f:'des',sex:'여',role:'학생',look:'은발·흰색 고전 복식·적색 망토',mg:'냉기',pf:'견습',al:['순수악','귀족 영애','선민의식'],sp:'반말',
+   kw:{magic:['냉기 방출·빙결','얼음창·빙벽','고풍스러운 영창'],trait:['마법 명문가','혈통 선민의식','현대식 마법 경시','실력·품격엔 인정'],
+       goal:['가문의 명예·전통','우월성 증명'],talk:['고어체','그대·경·하찮은 것'],key:['중세 마법사 복식 고집','스마트폰·SNS에 서툼']}},
+  {c:'14S3',n:'레이나',g:'stu',f:'des',sex:'여',role:'학생',look:'적발·적색 재킷',mg:'전격',pf:'견습',al:['선','정의감','다혈질','츤데레'],sp:'반말',
+   rank:['off','C',''],ev:['전교 마법대전 · 부정행위에 반발'],
+   kw:{magic:['전격·연쇄번개·고전압','빠른 발동·순간 화력'],trait:['정의의 승부사','약자 괴롭힘 혐오','아카데미 관행에 반발'],
+       goal:['힘을 올바른 방향으로'],talk:['시원하고 직설적','칭찬에 서툼'],key:['아카데미 내부의 선역','계획 없이 개입']}},
+
+  /* ── 학생 · 변이 ── */
+  {c:'14S4',n:'윤세린',g:'stu',f:'alt',sex:'여',role:'학생',look:'흑발·검정 홀터넥·흰 실험복',mg:'유체조작',pf:'숙련',al:['순수악','차석','고지능','재치','괴짜','블랙유머'],sp:'존댓말',
+   ev:['연구·특허 경매회 · 연구 열정'],
+   kw:{magic:['액체·기체의 흐름·압력 조작','유체역학 기반 정밀 응용','무에서 생성 불가'],trait:['지적 유희','오류 인정에 거리낌 없음'],
+       goal:['마법의 과학적 이해','기존 이론을 뒤엎는 발견'],talk:['유쾌한 존댓말','재치 있는 비유·반문'],key:['전체차석','수석 미사엘에 적개심']}},
+  {c:'14S5',n:'클라리스',g:'stu',f:'alt',sex:'여',role:'학생',look:'금발·녹색 재킷',mg:'전자기력 조종',pf:'견습',al:['위선자','쾌락주의','짓궂음','전자기기 덕후'],sp:'존댓말',
+   ev:['연구·특허 경매회 · 실적 집착','전교 마법대전 · 은밀한 부정행위'],
+   kw:{magic:['전기장·자기장 조작','금속 인력·척력·가속','전자기기 간섭'],trait:['겉: 예의 바른 마법공학 애호가','속: 지루함 혐오','장난을 연구로 포장'],
+       goal:['마법과 현대기술의 발명','자극 추구'],talk:['능청·시치미','태연한 변명'],key:['모모의 방송장비 담당']}},
+  {c:'14S6',n:'아카네',g:'stu',f:'alt',sex:'여',role:'학생',look:'주황발·녹색 재킷',mg:'금속변환',pf:'견습',al:['불량학생','잔머리','생활력','의리'],sp:'반말',
+   kw:{magic:['금속을 다른 금속으로','가공·정제·합금','비금속·생명 불가'],trait:['실리주의','적당한 편법','곤란한 친구를 외면 못 함'],
+       goal:['마법으로 돈벌이','편하고 즐거운 학내생활'],talk:['털털한 반말','현실적 비유'],key:['폐금속 수집·귀금속 거래·수리','공부보다 실전']}},
+
+  /* ── 학생 · 환영 ── */
+  {c:'14S7',n:'미사엘',g:'stu',f:'ill',sex:'여',role:'학생',look:'밝은 갈발·남색 재킷·금색 견식',mg:'최면',pf:'숙련',al:['위선자','수석','상냥한 인기인','지배욕'],sp:'반말',
+   ev:['아카데미 축제 · 인기 경쟁','전교 마법대전 · 은밀한 부정행위'],
+   kw:{magic:['암시·감정·인상 부여','호감·신뢰 조작','교수급 지배엔 못 미침'],trait:['겉: 누구에게나 상냥','속: 호의는 권력','추종자 인맥'],
+       goal:['학생 사회 최고의 영향력'],talk:['달콤한 반말','말끝 늘이기'],key:['전체수석 — 실체는 정신조작으로 성적 위조','노엘·시온과 여왕벌 노릇']}},
+  {c:'14S8',n:'노엘',g:'stu',f:'ill',sex:'여',role:'학생',look:'흑발·남색 후드',mg:'미래예지',pf:'견습',al:['위선자','신비로운 조언자','짓궂음'],sp:'존댓말',
+   kw:{magic:['미래 가능성의 단편 관측','가까울수록 구체적','미래는 바뀔 수 있음'],trait:['겉: 좋은 미래를 안내','속: 남의 운명을 관람','정보를 골라서 제공'],
+       goal:['가장 흥미로운 미래의 실현'],talk:['느리고 부드러운 존댓말','직답 대신 암시'],key:[]}},
+  {c:'14S9',n:'시온',g:'stu',f:'ill',sex:'여',role:'학생',look:'흑발·남색 재킷',mg:'의식빙의',pf:'견습',al:['순수악','광신적 헌신','집착','독점욕'],sp:'존댓말',
+   kw:{magic:['타인 신체에 의식 빙의','감각 공유·제한적 조작','빙의 중 본체 무방비'],trait:['일편단심','사생활 침해도 정당화','가까워지는 사람을 경계'],
+       goal:['존경하는 이에게 가장 필요한 존재'],talk:['과장된 격식','존경하는 이를 그분으로'],key:[]}},
+
+  /* ── 학생 · 소환 ── */
+  {c:'14R1',n:'모모',g:'stu',f:'con',sex:'여',role:'학생',look:'분홍발·보라 블라우스',mg:'사역마 소환',pf:'견습',al:['순수악','해맑음','관종','SNS 집착'],sp:'반말',
+   ev:['이계 교류제 · 방송','아카데미 축제 · 방송'],
+   kw:{magic:['변종 헬하운드 사역','소형 사역마 추가 소환','사역마 시청각을 방송에 연동'],trait:['SNS 인플루언서','남의 불행도 콘텐츠','피해 인식 부족'],
+       goal:['팔로워·조회수','유명 인플루언서'],talk:['밝고 빠른 반말','유행어·방송 멘트'],key:['VLOG·인터뷰 영상 제작','상대적으로 왜소']}},
+  {c:'14R2',n:'이현우',g:'stu',f:'con',sex:'남',role:'학생',look:'갈발·검정 재킷·보라 넥타이',mg:'제한적 물질창조',pf:'견습',al:['선','성실','소심','상식적'],sp:'존댓말',
+   ev:['이계 교류제 · 당황'],
+   kw:{magic:['무기물·도구·구조물 일시 창조','살의를 품으면 무기 창조','최대 1시간 유지','아는 구조·재질만'],trait:['타인 안전 중시','비윤리적 분위기에 부적응','곤란한 사람을 외면 못 함'],
+       goal:['쓸모 있는 물건 제작'],talk:['조심스러운 존댓말','분노하면 고압적 반말'],key:['학생들이 위험성을 알고 말을 따름','본인은 비전투용이라 과소평가']}},
+  {c:'14R3',n:'레비',g:'stu',f:'con',sex:'여',role:'학생',look:'흑발·보라 재킷·안대',mg:'암흑에너지',pf:'견습',al:['순수악','중2병','허세','허당'],sp:'반말',
+   ev:['이계 교류제 · 과장'],
+   kw:{magic:['이계 암흑에너지 호출','방출·방어막·무기·구속','잠재력에 비해 제어 미숙'],trait:['자칭 심연의 계승자','파괴적 마법일수록 아름다움','일상에선 허당'],
+       goal:['암흑마법 완성','전설로 이름 남기기'],talk:['심연·봉인·운명·권능','하느라·하니라·하느냐'],key:['상대적으로 왜소']}},
+
+  /* ── 헌터협회 ── */
+  {c:'14H1',n:'빅토르 하인츠',g:'hunt',f:'',sex:'남',role:'협회장',look:'회발·수염·검정 정장',mg:'절대방벽/마법무효화',pf:'대가',al:['절대선','강직','정의감'],sp:'하게체',
+   rank:['off','SSS',''],ev:['헌터협회 교류·감찰 · 중대 사건·기관 협상'],
+   kw:{magic:['절대방벽: 다수·광역 보호','마법무효화: 발동 차단·효과 소멸','대마법사 제압 특화'],trait:['책임감·위엄','힘은 보호를 위해','비윤리엔 타협 없음'],
+       goal:['마법 피해 방지','시민 보호'],talk:['단호한 하게체 또는 존댓말','신중하고 침착함'],key:[]}},
+  {c:'14H2',n:'세라피나',g:'hunt',f:'',sch:'alt',sex:'여',role:'헌터',look:'백발·검정 전술코트',mg:'시간정지',pf:'전문가',al:['절대선','과묵','냉철','헌신'],sp:'존댓말',
+   ev:['헌터협회 교류·감찰 · 특별 강연·구조 실습'],
+   kw:{magic:['현세 시간 일시정지','기본 최대 9초','역행·과거 변경 불가'],trait:['구조에 주저 없음','소속보다 행동으로 평가'],
+       goal:['아카데미 연구 피해 방지','무고한 사람 보호'],talk:['짧고 단정함','위험 시 단호한 지시'],key:[]}},
+  {c:'14H3',n:'로렌 로웰',g:'hunt',f:'',sex:'여',role:'감찰관',look:'흑발·남색 롱코트',mg:'마비마법',pf:'숙련',al:['위선자','엄정함','권위주의','통제욕'],sp:'존댓말',
+   ev:['헌터협회 정기감찰 · 감찰관'],
+   kw:{magic:['자발적 움직임 차단','부분·전신 마비','정신 간섭 불가'],trait:['겉: 엄정한 조사관','속: 통제와 굴복에 만족','유리한 규정 해석'],
+       goal:['조사 실적','협회 내 권한 확대'],talk:['위압적·사무적','명령조·법률 용어'],key:['카렌의 언니 · 혈연 특혜 제공']}},
+  {c:'14H4',n:'소피아',g:'hunt',f:'',sex:'여',role:'행정직원',look:'금발·남색 조끼',mg:'없음',pf:'없음',al:['위선자','상냥함','사교적','실적주의'],sp:'존댓말',
+   ev:['헌터협회 교류·감찰 · 등록·등급 측정·채용'],
+   kw:{magic:['마법 사용 능력 없음'],trait:['겉: 상냥한 협회 직원','속: 사람은 실적과 가치','희귀 마법에 적극 관심'],
+       goal:['유능한 헌터 확보','업무 실적'],talk:['서비스업 특유의 친절','조건·혜택 강조'],key:['헌터 등록·등급 측정 접수','재능 있는 학생에 등록 권유','비전투 행정직원']}},
+
+  /* ── 기타 ── */
+  {c:'14A4',n:'수르트',g:'etc',f:'',sch:'des',sex:'여',role:'종말의 마왕',look:'흑발·거대 악마뿔·검붉은 갑옷',mg:'종말의 화염/광역소멸',pf:'측정불가',al:['순수악','오만','권태','변덕','파괴적 미학'],sp:'반말',
+   ev:['종말의 마왕 현현'],
+   kw:{magic:['종말의 화염·광역소멸','차원이 다른 파괴마법','현현 수준에 따라 전력 차이'],trait:['파괴는 아름다운 현상','인간을 대등하게 보지 않음','흥미로운 존재엔 호의'],
+       goal:['권태 해소','압도적인 파괴'],talk:['오만한 반말','고풍스럽고 장엄함'],key:['현현: 의식 접촉·부분·분신·본체','게이트 보스로는 등장하지 않음']}}
+];
+
+/* 관계: [A, B, A의 프로필에서 B에 붙는 말, B의 프로필에서 A에 붙는 말] — 원문 근거가 있는 것만 */
+var EDGES=[
+  ['14A2','14A1','총장 · 지시 최우선','비서 · 보좌'],
+  ['14T1','14H3','언니 · 혈연 특혜','동생 · 혈연 특혜'],
+  ['14S7','14S8','늘 함께 다니는 무리','무리의 여왕벌'],
+  ['14S7','14S9','늘 함께 다니는 무리','무리의 여왕벌'],
+  ['14S8','14S9','같은 무리','같은 무리'],
+  ['14S4','14S7','수석 · 적개심','차석 · 적개심'],
+  ['14S5','14R1','방송장비 담당 · 친함','방송장비 수리 · 친함'],
+  ['14D4','14T4','이계 교류제 공동 주관','이계 교류제 공동 주관'],
+  ['14D4','14A4','기존 면식 · 마족 간 위계','기존 면식 · 마족 간 위계']
+];
+
+/* ══════════════════════════════════════════════════════════════
+   유틸
+   ══════════════════════════════════════════════════════════════ */
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+function q(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function each(list,fn){Array.prototype.forEach.call(list,fn);}
+
+var FAC={};FACULTIES.forEach(function(f){FAC[f.id]=f;});
+var GRP={};GROUPS.forEach(function(g){GRP[g.id]=g;});
+var GATE={};GATES.forEach(function(g){GATE[g.id]=g;GATE[g.n]=g;});
+var PLC={};PLACES.forEach(function(p){PLC[p.n]=p;});
+var RK={};RANKS.forEach(function(r,i){RK[r[0]]={i:i,n:r[1],hex:r[2]};});
+var PI={};PROF.forEach(function(p,i){PI[p[0]]=i;});
+var BY={};CHARS.forEach(function(ch,i){ch.i=i;BY[ch.c]=ch;});
+var NAVY='#2c3cc4';
+
+function kOf(ch){return ch.f?FAC[ch.f].hex:GRP[ch.g].hex;}
+function src(ch){return IMG_BASE+ch.c+'_'+IMG_CODE+'.webp';}
+function bgSrc(name){return IMG_BASE+'BG_'+name.replace(/\s/g,'')+'.webp';}
+function roleOf(ch){return ch.f?FAC[ch.f].n+'학부 · '+ch.role:(ch.g==='hunt'?'헌터협회 · '+ch.role:ch.role);}
+
+/* 날짜 */
+function ymd(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+var T0=ymd(START),Y0=T0.getUTCFullYear();
+var WD='일월화수목금토';
+function two(n){return (n<10?'0':'')+n;}
+function fmtD(d){return d.getUTCFullYear()+'.'+two(d.getUTCMonth()+1)+'.'+two(d.getUTCDate());}
+function fmtDK(d){return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일('+WD[d.getUTCDay()]+')';}
+function dday(d){return Math.round((d-T0)/864e5);}
+YEAR.forEach(function(ev){
+  var y=Y0,p=ev.s.split('-');
+  ev.d0=new Date(Date.UTC(y,+p[0]-1,+p[1]));
+  if(ev.e){var pe=ev.e.split('-');ev.d1=new Date(Date.UTC(+pe[0]<+p[0]?y+1:y,+pe[0]-1,+pe[1]));}else ev.d1=ev.d0;
+  ev.dn=dday(ev.d0);
+});
+function nextEvent(){var a=YEAR.filter(function(e){return e.dn>0&&e.d.length;});a.sort(function(x,y){return x.dn-y.dn;});return a[0];}
+
+/* 부품 */
+function rankB(r){return '<span class="rank" style="--rk:'+RK[r].hex+'">'+r+'</span>';}
+function meter(pf,k){
+  if(pf==='측정불가')return '<span class="meter over"><i></i><i></i><i></i><i></i><i></i></span>';
+  var n=PI[pf];if(n==null)return '';
+  var s='';for(var i=0;i<5;i++)s+='<i'+(i<=n?' class="on"':'')+'></i>';
+  return '<span class="meter" style="--k:'+k+'">'+s+'</span>';
+}
+/* 가로형 원본에서 얼굴을 원 가운데로: 배경 k배 확대 + 초점(fx,fy) */
+function faceCSS(ch,k){
+  k=ch.fk||k||2.2;var kh=k*IMG_RATIO;var fx=ch.fx==null?50:ch.fx,fy=ch.fy==null?28:ch.fy;
+  var px=Math.max(0,Math.min(1,(fx/100*k-.5)/(k-1)));
+  var py=kh>1?Math.max(0,Math.min(1,(fy/100*kh-.5)/(kh-1))):.5;
+  return 'background-image:url('+src(ch)+');background-size:'+(k*100)+'% auto;background-position:'+
+    (px*100).toFixed(1)+'% '+(py*100).toFixed(1)+'%;--k:'+kOf(ch);
+}
+function face(ch){return '<span class="face'+(ch.ok?' ok':'')+'" data-c="'+ch.c+'" style="'+faceCSS(ch)+'">'+esc(ch.n.charAt(0))+'</span>';}
+function pbtn(ch,faceOnly){
+  return '<button type="button" class="pb'+(faceOnly?' fo':'')+'" data-open="'+ch.c+'" style="--k:'+kOf(ch)+'" title="'+esc(ch.n)+'" aria-label="'+esc(ch.n)+' 프로필 열기">'+
+    face(ch)+(faceOnly?'':'<span>'+esc(ch.n)+'</span>')+'</button>';
+}
+var SIL='<svg class="ph-sil" viewBox="0 0 120 100" aria-hidden="true"><circle cx="60" cy="33" r="17"/><path d="M20 100c2-27 19-41 40-41s38 14 40 41z"/></svg>';
+function phChar(){return '<div class="ph">'+SIL+'<span class="ph-tag">IMAGE PENDING</span></div>';}
+function phBg(portal){return '<div class="ph bg'+(portal?' portal':'')+'"><span class="ph-tag">BG PENDING</span></div>';}
+/* 이미지는 플레이스홀더 위에 얹고 실패하면 지운다 → 업로드되는 순간 자동 교체 */
+function attachImg(box,url,alt,eager){
+  var im=new Image();im.alt=alt;im.decoding='async';if(!eager)im.loading='lazy';
+  im.onerror=function(){im.remove();};
+  box.appendChild(im);im.src=url;
+}
+/* 얼굴 원은 배경 이미지라 실패를 알 수 없다 → 미리 불러 보고 성공하면 이니셜을 감춘다 */
+CHARS.forEach(function(ch){
+  var im=new Image();
+  im.onload=function(){ch.ok=true;each(document.querySelectorAll('.face[data-c="'+ch.c+'"]'),function(f){f.classList.add('ok');});};
+  im.src=src(ch);
+});
+var openModal=function(){};
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-open]');if(!t)return;
+  var ch=BY[t.getAttribute('data-open')];if(ch){e.preventDefault();openModal(ch.i);}
+});
+
+/* ══════════════════════════════════════════════════════════════
+   히어로
+   ══════════════════════════════════════════════════════════════ */
+attachImg(q('#heroBg'),bgSrc('본관'),'본관',true);
+q('#heroYear').textContent=String(Y0);
+
+/* ══════════════════════════════════════════════════════════════
+   CHAPTER 02 · 등장인물 — 4칸 그리드, 3명 이하 행은 세로 탭이 첫 칸
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  var grid=q('#cgrid');
+  var SHORT={admin:'ADMIN',etc:'OTHERS'};
+  q('#pplCap').textContent=CHARS.length+' PERSONNEL FILES';
+  function gh(label,en,n,k){
+    grid.insertAdjacentHTML('beforeend','<div class="gh" style="--k:'+(k||'var(--navy-ink)')+'"><span>'+en+'</span><b>'+esc(label)+'</b><em>'+n+'</em></div>');
+  }
+  function vtab(label,en,sub,n,k,onDark){
+    grid.insertAdjacentHTML('beforeend','<div class="vtab" style="--k:'+k+';--on:'+(onDark?'#fff':'#0b0d12')+';--kt:'+(onDark?'var(--navy-ink)':k)+'">'+
+      '<div class="strip"><span>'+en+'</span></div>'+
+      '<div class="lb"><small>'+sub+'</small><b>'+esc(label)+'</b><em><i>'+n+'</i>명</em></div></div>');
+  }
+  function card(ch){
+    var k=kOf(ch);
+    var b=el('button','card',phChar());b.type='button';b.dataset.open=ch.c;
+    b.style.setProperty('--k',k);b.style.setProperty('--kt',k);
+    b.setAttribute('aria-label',ch.n+' 프로필 열기');
+    attachImg(b,src(ch),ch.n);
+    b.insertAdjacentHTML('beforeend','<span class="cap"><span class="rl">'+esc(roleOf(ch))+'</span>'+
+      '<span class="nm">'+esc(ch.n)+(ch.isNew?'<span class="new">NEW</span>':'')+'</span>'+
+      '<span class="mg">'+(ch.mg==='없음'?'마법 없음':esc(ch.mg)+' · '+esc(ch.pf))+'</span></span>');
+    grid.appendChild(b);
+  }
+  GROUPS.forEach(function(g){
+    var list=CHARS.filter(function(ch){return ch.g===g.id;});if(!list.length)return;
+    if(g.id==='stu'){
+      gh(g.n,g.en,list.length);
+      FACULTIES.forEach(function(f){
+        var row=list.filter(function(ch){return ch.f===f.id;});if(!row.length)return;
+        vtab(f.n,f.en,'STUDENTS',row.length,f.hex,false);
+        row.forEach(card);
+      });
+    }else if(list.length%4===0){
+      gh(g.n,g.en,list.length,g.hex);
+      list.forEach(card);
+    }else{
+      if(grid.children.length)grid.insertAdjacentHTML('beforeend','<div class="gsep" aria-hidden="true"></div>');
+      vtab(g.n,SHORT[g.id]||g.en,g.en,list.length,NAVY,true);
+      list.forEach(card);
+    }
+  });
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   CHAPTER 03 · 학부 — 한 행에 하나, 좌우 교대
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  var box=q('#facs');
+  FACULTIES.forEach(function(f,i){
+    var mem=['prof','res','stu'].reduce(function(a,g){return a.concat(CHARS.filter(function(ch){return ch.f===f.id&&ch.g===g;}));},[]);
+    var lab=PLC[f.lab];
+    var row=el('article','fac'+(i%2?' rev':''));row.style.setProperty('--k',f.hex);
+    row.innerHTML='<div class="f-strip"><span>'+f.en+'</span><small>FACULTY 0'+(i+1)+'</small></div>';
+    var img=el('div','f-img',phBg(false)+'<span class="ph-name">'+esc(f.lab)+'</span>');
+    img.style.setProperty('--k',f.hex);
+    attachImg(img,bgSrc(f.lab),f.lab);
+    row.appendChild(img);
+    row.insertAdjacentHTML('beforeend','<div class="f-tx">'+
+      '<div class="f-no">0'+(i+1)+' / 0'+FACULTIES.length+' · '+esc(f.cn)+'</div>'+
+      '<h3>'+f.n+'학부<small>'+esc(f.mood)+'</small></h3>'+
+      '<p class="f-def">'+esc(f.def)+'</p>'+
+      '<div class="f-ex">'+f.ex.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'+
+      '<div class="f-kv">'+
+        '<div><b>수업</b><span>'+esc(f.cur)+'</span></div>'+
+        '<div><b>연구동</b><span>'+esc(lab?lab.d:f.lab)+'</span></div>'+
+        '<div><b>인물</b><span class="f-mem">'+mem.map(function(ch){return pbtn(ch);}).join('')+'</span></div>'+
+      '</div></div>');
+    box.appendChild(row);
+  });
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   CHAPTER 04 · 설정집 — 탭 전환
+   ══════════════════════════════════════════════════════════════ */
+var showPane=function(){};
+(function(){
+  var tabs=q('#tabs'),ids=['magic','campus','calendar','beyond'];
+  showPane=function(id){
+    each(tabs.children,function(t){t.setAttribute('aria-selected',String(t.dataset.pane===id));});
+    ids.forEach(function(p){q('#pane-'+p).hidden=p!==id;});
+  };
+  tabs.addEventListener('click',function(e){var t=e.target.closest('.tab');if(t)showPane(t.dataset.pane);});
+  showPane('magic');
+  window.WH_tab=showPane;   /* 검수용 */
+})();
+
+/* 캠퍼스 */
+(function(){
+  var box=q('#places');
+  q('#placeCount').textContent=(PLACES.length+GATES.length)+'곳';
+  PLACE_GROUPS.forEach(function(pg,gi){
+    var list=PLACES.filter(function(p){return p.g===pg[0];});if(!list.length)return;
+    box.insertAdjacentHTML('beforeend','<h4 class="sub"'+(gi===0?' style="margin-top:8px"':'')+'>'+pg[1]+' <small>'+pg[2]+'</small><em>'+list.length+'</em></h4>');
+    var grid=el('div','places');
+    list.forEach(function(p){
+      var k=p.fac?FAC[p.fac].hex:(p.g==='lock'?'#ffb547':'#4b5cf0');
+      var who=(p.who||[]).map(function(c){return BY[c];});
+      if(p.fac)who=CHARS.filter(function(ch){return ch.f===p.fac&&(ch.g==='prof'||ch.g==='res');});
+      var tags=(p.tag||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>';});
+      if(p.g==='lock')tags.unshift('<span class="chip k" style="--k:#ffb547">출입 제한</span>');
+      if(p.art)tags.push('<span class="chip k" style="--k:#ffb547">◆ '+esc(p.art)+'</span>');
+      var a=el('article','pl');a.style.setProperty('--k',k);
+      var th=el('div','th',phBg(false));a.appendChild(th);attachImg(th,bgSrc(p.n),p.n);
+      a.insertAdjacentHTML('beforeend','<div class="pl-b"><h5>'+esc(p.n)+(p.isNew?'<span class="new">NEW</span>':'')+'</h5><p>'+esc(p.d)+'</p>'+
+        (tags.length?'<div class="chips">'+tags.join('')+'</div>':'')+
+        (who.length?'<div class="who">'+who.map(function(ch){return pbtn(ch,true);}).join('')+'</div>':'')+'</div>');
+      grid.appendChild(a);
+    });
+    box.appendChild(grid);
+  });
+  box.insertAdjacentHTML('beforeend','<h4 class="sub">게이트 <small>GATES</small><em>'+GATES.length+'</em></h4><div class="chips" id="gateLinks">'+
+    GATES.map(function(g){return '<button type="button" class="chip k" data-gate="'+g.id+'" style="--k:'+g.hex+';font-size:15px;padding:6px 14px">'+esc(g.n)+' → 이계 탭</button>';}).join('')+'</div>');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-gate]');if(!t)return;
+    showPane('beyond');var g=q('#gate-'+t.dataset.gate);if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+
+/* 학사일정 */
+(function(){
+  var today=WD.charAt(T0.getUTCDay());
+  q('#calDate').textContent=fmtDK(T0);
+  q('#tlTag').textContent=Y0+' — '+(Y0+1);
+  q('#week').innerHTML=WEEK.map(function(w){
+    var cls='wd'+(w[0]===today?' today':'')+(w[0]==='토'||w[0]==='일'?' we':'');
+    return '<div class="'+cls+'"><b>'+w[0]+(w[0]===today?'<em>START</em>':'')+'</b><ul>'+w.slice(1).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';
+  }).join('');
+  var nx=nextEvent();
+  q('#tl').innerHTML=YEAR.map(function(ev){
+    var d=two(ev.d0.getUTCMonth()+1)+'.'+two(ev.d0.getUTCDate());
+    if(ev.e)d+='–'+(ev.d1.getUTCMonth()===ev.d0.getUTCMonth()?two(ev.d1.getUTCDate()):two(ev.d1.getUTCMonth()+1)+'.'+two(ev.d1.getUTCDate()));
+    var st=ev.dn===0?'<span class="tl-s today">TODAY</span>':ev.dn<0?'<span class="tl-s">DONE</span>':'<span class="tl-s'+(ev===nx?' next':'')+'">D-'+ev.dn+'</span>';
+    return '<div class="tl-r'+(ev.d?'':' rest')+'"><span class="tl-d">'+d+'</span>'+st+
+      '<div><div class="tl-n">'+esc(ev.n)+(ev.k==='enter'?'<span class="chip">입학년도</span>':'')+'</div>'+(ev.d?'<p class="tl-x">'+esc(ev.d)+'</p>':'')+'</div></div>';
+  }).join('');
+  q('#sud').innerHTML=SUDDEN.map(function(s){return '<div><h5>'+esc(s.n)+'</h5><p>'+esc(s.d)+'</p></div>';}).join('');
+  var sf=ymd(SUDDEN_FIRST);
+  q('#cyc').innerHTML=[
+    ['첫 발생',fmtD(sf)+' 이후 · D-'+dday(sf)],['간격','앞선 사건이 끝나고 '+SUDDEN_GAP+'일 뒤부터'],
+    ['전조','전조가 먼저 보이고 다음 턴에 터집니다. 미리 막을 수 있습니다.'],['보류','입학 첫 주·방학·주요 행사·사적인 장면'],
+    ['규모','국소적으로 시작해 상황에 따라 커지거나 수습됩니다.']
+  ].map(function(r){return '<div><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>';}).join('');
+  q('#acts').innerHTML=ACTIONS.map(function(a){return '<div><b>'+esc(a[0])+'</b><i>'+esc(a[1])+'</i><span>'+esc(a[2])+'</span></div>';}).join('');
+})();
+
+/* 이계 */
+(function(){
+  var CLS={};CREATURES.forEach(function(c){CLS[c.id]=c;});
+  var box=q('#gates');
+  GATES.forEach(function(g){
+    var c=CLS[g.cls];
+    var w=el('article','gate');w.id='gate-'+g.id;w.style.setProperty('--k',g.hex);
+    var th=el('div','th',phBg(true));w.appendChild(th);attachImg(th,bgSrc(g.n),g.n);
+    w.insertAdjacentHTML('beforeend','<div class="gate-b"><h5>'+esc(g.n)+'<small>'+g.cn+'</small></h5><dl>'+
+      '<dt>환경</dt><dd>'+esc(g.env)+'</dd>'+
+      '<dt>출현</dt><dd><button type="button" data-cx="'+c.id+'">'+esc(c.n)+'</button> — '+c.sp.filter(function(s){return !s[4];}).map(function(s){return esc(s[0]);}).join('·')+'</dd>'+
+      '<dt>심층부</dt><dd style="color:#ffb547;font-weight:800">◆ '+esc(g.art)+'</dd></dl></div>');
+    box.appendChild(w);
+  });
+  q('#flow').innerHTML=GATE_FLOW.map(function(s,i){return '<div><b>'+two(i+1)+'</b><span>'+esc(s)+'</span></div>';}).join('');
+
+  var tabs=q('#cxTabs'),panel=q('#cxPanel');
+  q('#cxTag').textContent=CREATURES.length+' · '+CREATURES.reduce(function(a,c){return a+c.sp.length;},0);
+  function ramp(lo,hi){
+    var a=RK[lo].i,b=RK[hi].i,s='';
+    RANKS.forEach(function(r,i){s+='<span'+(i>=a&&i<=b?' class="on"':'')+' style="--rk:'+r[2]+'"></span>';});
+    return '<div class="ramp" aria-label="'+lo+'~'+hi+'">'+s+'</div>';
+  }
+  function show(id){
+    var c=CLS[id];
+    each(tabs.children,function(t){t.setAttribute('aria-selected',String(t.dataset.id===id));});
+    var g=c.gate?GATE[c.gate]:null;
+    var h='<div class="cx-head"><h5>'+esc(c.n)+'<small>'+c.en+'</small>'+
+      (g?'<span class="chip k" style="--k:'+g.hex+'">'+esc(g.n)+' 출현</span>':'<span class="chip">소환 · 제작</span>')+'</h5><p>'+esc(c.d)+'</p></div>'+
+      '<div class="sp hd"><span></span><div class="ramp lbl">'+RANKS.map(function(r){return '<span style="--rk:'+r[2]+'">'+r[0]+'</span>';}).join('')+'</div><span></span><span></span></div>';
+    c.sp.forEach(function(s){
+      var nm=s[4]?'<button type="button" data-open="'+s[4]+'">'+esc(s[0])+'</button>':esc(s[0]);
+      h+='<div class="sp"><div class="sp-n">'+nm+'</div>'+ramp(s[1],s[2])+'<div class="sp-r">'+(s[1]===s[2]?s[1]:s[1]+'–'+s[2])+'</div><div class="sp-d">'+esc(s[3])+'</div></div>';
+    });
+    panel.innerHTML=h;
+  }
+  CREATURES.forEach(function(c){
+    var b=el('button','cx-tab',esc(c.n)+'<small>'+c.sp.length+'</small>');b.type='button';b.dataset.id=c.id;b.setAttribute('role','tab');
+    b.addEventListener('click',function(){show(c.id);});
+    tabs.appendChild(b);
+  });
+  show(CREATURES[0].id);
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-cx]');if(!t)return;
+    show(t.dataset.cx);q('#codex').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  var IC={
+    book:'<path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5V19c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z"/><path d="M12 6v13.5"/>',
+    core:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/>',
+    crown:'<path d="M3.5 18.5h17M4.5 18.5 3.5 8l5 4L12 5.5l3.5 6.5 5-4-1 10.5"/>',
+    sword:'<path d="M19.5 4.5 9 15M19.5 4.5h-4.2M19.5 4.5v4.2M6.5 12.5l5 5M5 19l3-3"/>',
+    ring:'<circle cx="12" cy="14.5" r="6"/><path d="M8.6 14.5s1.4-2 3.4-2 3.4 2 3.4 2-1.4 2-3.4 2-3.4-2-3.4-2z"/><path d="M9.5 6.5 12 3.5l2.5 3"/>'
+  };
+  q('#arts').innerHTML=ARTIFACTS.map(function(a){
+    var g=GATE[a.at],k=g?g.hex:'#ffb547';
+    var at=g?'<button type="button" class="chip k" data-gate="'+g.id+'" style="--k:'+k+'">'+esc(a.at)+'</button>':'<span class="chip k" style="--k:'+k+'">'+esc(a.at)+'</span>';
+    return '<div class="art" style="--k:'+k+'"><div class="art-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[a.ic]+'</svg></div>'+
+      '<div><h5>'+esc(a.n)+'<small>'+esc(a.form)+'</small></h5><p>'+esc(a.d)+'</p></div>'+
+      '<div class="at">'+at+'<span class="chip">유일 · 대가급</span></div></div>';
+  }).join('');
+})();
+
+/* 마법 체계 */
+(function(){
+  q('#prof').innerHTML=PROF.map(function(p){
+    var n=CHARS.filter(function(ch){return ch.pf===p[0];}).length;
+    return '<div class="pv"><h5>'+p[0]+'</h5>'+meter(p[0],'var(--navy-ink)')+'<p>'+esc(p[1])+'</p><small>인물 '+n+'명</small></div>';
+  }).join('');
+  q('#hr').innerHTML=RANKS.map(function(r){
+    var who=CHARS.filter(function(ch){return ch.rank&&ch.rank[1]===r[0];});
+    return '<div style="--rk:'+r[2]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><div class="who">'+who.map(function(ch){return pbtn(ch,true);}).join('')+'</div></div>';
+  }).join('');
+  q('#forbid').innerHTML=FORBIDDEN.map(function(x){return '<span class="chip strike">'+esc(x)+'</span>';}).join('');
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   프로필 모달 (키워드형)
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  var modal=q('#modal'),mw=q('#mw'),cur=-1,lastFocus=null;
+  function chip(t,cls,style){
+    var m=/^(겉|속): ?(.*)$/.exec(t);
+    if(m)return '<span><em'+(m[1]==='속'?' class="in"':'')+'>'+m[1]+'</em>'+esc(m[2])+'</span>';
+    return '<span'+(cls?' class="'+cls+'"':'')+(style?' style="'+style+'"':'')+'>'+esc(t)+'</span>';
+  }
+  function block(en,ko,body,extra){
+    return '<div class="kw"><small>'+en+' <i>'+ko+'</i></small><div class="kws">'+body+'</div>'+(extra||'')+'</div>';
+  }
+  function rchip(ch,label){
+    return '<button type="button" class="rchip" data-open="'+ch.c+'" style="--k:'+kOf(ch)+'">'+face(ch)+'<b>'+esc(ch.n)+'</b>'+esc(label)+'</button>';
+  }
+  function render(i){
+    var ch=CHARS[i];cur=i;var k=kOf(ch),K=ch.kw;
+    mw.style.setProperty('--k',k);
+    var ph=q('#mwPh');ph.innerHTML=phChar();ph.style.setProperty('--k',k);attachImg(ph,src(ch),ch.n,true);
+    q('#mwIdx').innerHTML=two(i+1)+'<sup> / '+CHARS.length+'</sup>';
+
+    var kick=[];
+    if(ch.f)kick.push('<span class="tag k" style="--k:'+k+'">'+FAC[ch.f].n+'학부</span>');
+    kick.push('<span class="tag">'+esc(GRP[ch.g].n)+'</span>');
+    if(ch.role!==GRP[ch.g].n)kick.push('<span class="tag">'+esc(ch.role)+'</span>');
+    q('#mwKick').innerHTML=kick.join('');
+    q('#mwName').textContent=ch.n;
+    q('#mwSub').textContent=ch.sex+'성';
+
+    var magic=(ch.mg==='없음'?'':chip(ch.mg,'hl'))+K.magic.map(function(t){return chip(t);}).join('');
+    var lv='';
+    if(ch.pf!=='없음'){
+      lv='<div class="lv">'+meter(ch.pf,k)+'<span>'+esc(ch.pf)+'</span>'+
+        (ch.sch?'<span class="chip k" style="--k:'+FAC[ch.sch].hex+'">'+FAC[ch.sch].n+' 계통</span>':'')+'</div>';
+    }
+    var trait=ch.al.map(function(t,j){return j===0?chip(t,'hl evil','--al:'+(ALIGN[t]||'#a3aec0')):chip(t);}).join('')+
+      K.trait.map(function(t){return chip(t);}).join('');
+    var keyc=[];
+    if(ch.rank){
+      var r=ch.rank,lbl=r[0]==='off'?'공식 헌터등급':r[0]==='est'?'추정 전력 '+r[1]+'급 '+r[2]:r[2];
+      keyc.push('<span>'+rankB(r[1])+esc(lbl)+'</span>');
+    }
+    K.key.forEach(function(t){keyc.push(chip(t));});
+    (ch.ev||[]).forEach(function(t){keyc.push(chip(t));});
+
+    q('#mwKw').innerHTML=
+      block('MAGIC','마법',magic,lv)+
+      block('PERSONALITY','성격',trait)+
+      block('GOAL','목적',K.goal.map(function(t){return chip(t);}).join(''))+
+      block('SPEECH','화법',chip(ch.sp,'hl')+K.talk.map(function(t){return chip(t);}).join(''));
+
+    var out=[];
+    EDGES.forEach(function(e){
+      if(e[0]===ch.c)out.push(rchip(BY[e[1]],e[2]));
+      else if(e[1]===ch.c)out.push(rchip(BY[e[0]],e[3]));
+    });
+    var mates=ch.f?CHARS.filter(function(o){return o.f===ch.f&&o!==ch;}):[];
+    var h=keyc.length?block('KEY','핵심',keyc.join('')):'';
+    if(out.length)h+='<div><small>RELATION <i>관계</i></small><div class="relrow">'+out.join('')+'</div></div>';
+    if(mates.length)h+='<div><small>SAME FACULTY <i>같은 학부</i></small><div class="relrow mates">'+mates.map(function(o){return pbtn(o,true);}).join('')+'</div></div>';
+    q('#mwRel').innerHTML=h;q('#mwRel').hidden=!h;
+  }
+  function open(i){
+    if(modal.hidden)lastFocus=document.activeElement;
+    render(i);
+    modal.hidden=false;modal.classList.add('is-open');document.body.classList.add('locked');
+    modal.scrollTop=0;q('.mw-close').focus({preventScroll:true});
+  }
+  function close(){
+    modal.classList.remove('is-open');modal.hidden=true;document.body.classList.remove('locked');
+    if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+  }
+  function step(d){render((cur+d+CHARS.length)%CHARS.length);modal.scrollTop=0;}
+  openModal=function(i){if(!modal.hidden){render(i);modal.scrollTop=0;}else open(i);};
+  window.WH_open=function(c){openModal(BY[c].i);};   /* 검수용 */
+  modal.addEventListener('click',function(e){if(e.target.closest('[data-close]'))close();});
+  q('#mwPrev').addEventListener('click',function(){step(-1);});
+  q('#mwNext').addEventListener('click',function(){step(1);});
+  document.addEventListener('keydown',function(e){
+    if(modal.hidden)return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);
+  });
+})();
+
+/* ══════════════════════════════════════════════════════════════
+   레일 스크롤 스파이
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var items=[].slice.call(document.querySelectorAll('.rail-nav a'));
+  var map={hero:'top',people:'people',faculty:'faculty',lore:'lore'},seen={};
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){seen[e.target.id]=e.isIntersecting?e.intersectionRatio:0;});
+    var best=null,bv=0;Object.keys(seen).forEach(function(k){if(seen[k]>bv){bv=seen[k];best=k;}});
+    if(!best)return;
+    items.forEach(function(a){
+      var on=a.dataset.t===map[best];a.classList.toggle('is-active',on);
+      if(on&&window.innerWidth<=940){var p=a.parentNode;if(p.scrollWidth>p.clientWidth)p.scrollTo({left:a.offsetLeft-p.offsetLeft-16,behavior:'smooth'});}
+    });
+  },{rootMargin:'-30% 0px -55% 0px',threshold:[0,.01,.2,.5,1]});
+  Object.keys(map).forEach(function(id){var s=q('#'+id);if(s)io.observe(s);});
+})();
+
+})();
+</script>
+</body>
+</html>
